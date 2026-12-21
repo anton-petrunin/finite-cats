@@ -33,7 +33,9 @@ The following inequality
 \[2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2-4\cdot |(vw)-x|^2\ge0\eqlbl{eq:cat-inq}\]
 holds in for any three points $x$, $v$, and $w$ in a geodesic $\CAT(0)$ space;
 here $(xy)$ stands for a midpoint of $x$ and $y$, and $|\ -\ |$ denotes the distance.
-Conversally, a geodesic space is $\CAT(0)$ if the inequality holds for any three points $x$, $v$, and~$w$.
+Conversely, a geodesic space is $\CAT(0)$ if for any pair
+of points $v,w$ one can choose a midpoint $(vw)$
+such that \ref{eq:cat-inq} holds for all $x$.
 
 \paragraph{Formal inequalities.}
 Let us retrive more inequalities from \ref{eq:cat-inq} by a formal algebaic procedure.
@@ -46,10 +48,11 @@ For any two terms $v$ and $w$, introduce a formal symbol $[v,w]$.
 
 Given terms $x$, $v$, and $w$, we can write the following rows
 \[[v,w]\quad\text{and}\quad 2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [(vw),x];\]
-we can add them, multiply by a positve rationals, and apply usual cancelations.
+we can add them, multiply by a positve rationals, apply the identitities $[v,w]=[w,v]$, $[v,v]=0$, and the usual cancelations.
 Any obtained expression will be called \emph{formal inequality}.
 
-This way we might get a \emph{midpoint-free} formal inequality.
+This way we might get a \emph{midpoint-free} formal inequality;
+that is, after cancellation all remaining terms have degree one.
 For example, the quadrilateral inequality can be encoded as
 \begin{align*}
 [x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&
@@ -63,8 +66,7 @@ For example, the quadrilateral inequality can be encoded as
 Observe that if we use elements of $F$ to label points in a geodesic $\CAT(0)$ space,
 then exachanging each expression $[v,w]$ by $|v-w|^2$ and adding $\ge 0$ at the end gives a valid inequality.
 
-An \emph{$F$-table} is a function that returs a real number $T(v,w)$ for any $v,w\in F$;
-it is called \emph{symmetric} if $T(v,w)=T(w,v)$ for any labels $v,w\in F$.
+An \emph{$F$-table} is a function that returs a real number $T(v,w)$ for any $v,w\in F$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F$.
 Further, we say that $T$ is a $\CAT(0)$ table if one can label some points of a geodesic $\CAT(0)$ space by elements of $F$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F$.
 
 \begin{thm}{Theorem}\label{thm:finite-cat}
