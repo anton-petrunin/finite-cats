@@ -2,7 +2,7 @@
 \usepackage{hyperref}
 \usepackage{paper-en}
 
-\def\thetitle{Finite subsets of CAT(0) spaces}
+\def\thetitle{Finite subsets of CAT(0) and CBB(0) spaces}
 \def\theauthors{Nina Lebedeva and Anton Petrunin}
 
 \hypersetup{colorlinks=true,
@@ -28,19 +28,25 @@ pdfauthor={\theauthors}}
 
 \begin{abstract}
 We construct two sequences of inequalities
-chcarctarizing finite subsets of geodesic $\CAT(0)$ and $\CAT(0)$ spaces.
+characterizing finite subsets of geodesic $\CAT(0)$ and $\CBB(0)$ spaces.
 The construction is given by explicit algebraic procedure that starts from the midpoint inequality.
 
-These sequences give a semi-decision procedure for nonembeddability of a finite metric space in a geodesic $\CAT(0)$ or $\CAT(0)$ spaces.
+All the inequalities linear in squared distances with rational coefficients.
+For finite metric spaces with rational squared distances,
+each sequence gives a semi-decision procedure
+for nonembeddability in the corresponding class.
 \end{abstract}
 
 \section{Introduction}
 
 We assume that the reader is familiar with $\CAT(0)$ and/or $\CBB(0)$ spaces.
 
+Theorem \ref{thm:finite-cat+cbb} may be viewed as a partial answer to a question of Michael Gromov \cite{gromov2001} about characterizing finite subspaces of geodesic $\CAT(0)$ and an analogous question for $\CBB(0)$ spaces \cite[10.21]{AKP}.
+Proposition
+
 
 \paragraph{Midpoint comparison.}
-Let us dnote by $|v-w|$ the distance between points $v$ and $w$, and let $\langle vw\rangle$ be any midpoint between them.
+Let us denote by $|v-w|$ the distance between points $v$ and $w$, and let $\langle vw\rangle$ be any midpoint between them.
 
 Recall that a geodesic space is $\CAT(0)$ if and only~if
 \[0\le 4\cdot|\langle vw\rangle-x|^2
@@ -58,18 +64,18 @@ By repeated bisection and continuity, midpoint comparison is equivalent to point
 Moreover, for each pair $v,w$ it suffices to choose one midpoint $\langle vw\rangle$ such that the corresponding inequality holds for all $x$ (compare \cite[8.19]{AKP}).
 
 \paragraph{Formal inequalities.}
-Let us start with $\CAT(0)$ case and retrive more inequalities from \ref{eq:cat-inq} by a formal algebaic procedure.
+Let us start with the $\CAT(0)$ case and derive more inequalities from \ref{eq:cat-inq} by a formal algebraic procedure.
 
 Start with a finite set of \emph{labels} $F_1$.
 Each label $v\in F_1$ is a \emph{term} of \emph{degree} one.
-Given any two terms $v$ and $w$, we may form a new term $\langle vw\rangle$ that will be called \emph{formal midpoint}.
-We assume that $\langle vw\rangle=\langle wv\rangle$ and its \emph{degree} is the sum of degrees of $v$ and $w$.
+Given any two terms $v$ and $w$, we may form a new term $\langle vw\rangle$ that will be called a \emph{formal midpoint}.
+We assume that $\langle vw\rangle=\langle wv\rangle$ and its \emph{degree} is the sum of the degrees of $v$ and $w$.
 The set of all terms of degree at most $n$ will be denoted by $F_n$, so $F_\infty$ is the set of all terms.
 
 For any two terms $v$ and $w$, introduce a formal symbol $[v,w]$.
-Given terms $x$, $v$, and $w$, we can always write the following two formal inequalities:
+Given terms $x$, $v$, and $w$, we can always write two \emph{basic inequalities}:
 \[0\le 4\cdot [\langle vw\rangle,x]\le 2\cdot[x,v]+2\cdot[x,w]-[v,w].
-\eqlbl{eq:besic-cat}\]
+\eqlbl{eq:basic-cat}\]
 Furthermore, we can add them, apply the identitities $[v,w]=[w,v]$ and $[v,v]=0$, multiply by a positive rationals, and do the usual cancellations and carry-overs;
 any obtained expression will be called \emph{formal inequality}.
 
@@ -77,8 +83,8 @@ This way we might get a \emph{midpoint-free} formal inequality;
 that is, after cancellation all remaining terms have degree one.
 For example, the quadrilateral inequality can be encoded as
 \begin{align*}
-[x,y]+[v,w]&\le [x,v]+[x,w]+[y,v]+[y,w].
-\intertext{It is a half of sum of the following basic rows}
+[x,y]+[v,w]&\le [x,v]+[x,w]+[y,v]+[y,w]
+\intertext{and it can be obtained from the following basic inequalities:}
 4\cdot [\langle vw\rangle,x]&\le 2\cdot[x,v]+2\cdot[x,w]-[v,w],\\
 4\cdot [\langle vw\rangle,y]&\le 2\cdot[y,v]+2\cdot[y,w]-[v,w],\\
 8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y],\\
@@ -88,28 +94,41 @@ For example, the quadrilateral inequality can be encoded as
 Observe that if we use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space, and label recursively label midpoints by formal midpoints,
 then exachanging each expression $[v,w]$ by $|v-w|^2$ gives a valid inequality.
 
-We may perform the same manipulations starting from
+We may perform the same manipulations starting \emph{basic inequalities}
 \[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w]\le 4\cdot [\langle vw\rangle,x],
-\eqlbl{eq:besic-cbb}\]
-obtaining a family of inequalities that valid in any $\CBB(0)$ space.
+\eqlbl{eq:basic-cbb}\]
+and obtaining a family of formal inequalities that encode valid inequalities in any geodesic $\CBB(0)$ space.
 
 \paragraph{Tables.}
 Recall that $F_1$ is a finite set.
 
 A \emph{table} (or \emph{$F_1$-table}) is a function $T\colon F_1\times F_1\to \mathbb{R}$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
 
-We say that $T$ is a $\CAT(0)$ ($\CBB(0)$) table if one can label some points of a geodesic $\CAT(0)$ space (respectively, a geodesic $\CBB(0)$ space) by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
+We say that $T$ is a $\CAT(0)$ ($\CBB(0)$) table if one can label some points of a geodesic $\CAT(0)$ space (respectively, a geodesic $\CBB(0)$ space) by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$; different labels may correspond to the same point.
 
-\begin{thm}{Theorem}\label{thm:finite-cat}
+\begin{thm}{Theorem}\label{thm:finite-cat+cbb}
 A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
-obtained from \ref{eq:besic-cat}.
+obtained from \ref{eq:basic-cat}.
 
-The same holds for $\CBB(0)$ and \ref{eq:besic-cbb}.
+The same holds for $\CBB(0)$ and \ref{eq:basic-cbb}.
+\end{thm}
+
+Every formal inequality can be written in а \emph{reduced form}
+with only positive coefficients no symbol $[v,w]$ on both sides.
+
+\begin{thm}{Corollary}\label{thm:bilip}
+Let $L\ge 1$.
+A metric space $\spc{X}$ embeds with distortion at most $L$ into a
+$\CAT(0)$ space if and only if every finite tuple in $\spc{X}$ satisfies
+$A\le L\cdot B$ for each midpoint-free formal inequality $A\le B$ reduced form from obtained from basic inequalities \ref{eq:basic-cat}.
+
+The same holds for $\CBB(0)$ and \ref{eq:basic-cbb}.
 \end{thm}
 
 
+\section{Proofs}
 
-\paragraph{Proof.}
+\paragraph{Proof of \ref{thm:finite-cat+cbb} in the $\bm{\CAT(0)}$ case.}
 The only-if part follows since any formal inequality corresponds to a valid inequality in every geodesic $\CAT(0)$ space;
 in particular, it holds for midpoint-free inequalities.
 
@@ -125,7 +144,7 @@ and $[v,v]=0$ and $[v,w]=[w,v]$ for any $v,w\in F_\infty$.
 Let $M$ be the largest entry of $T$.
 Let $K_0$ be the space of assignments with values in $[0,M]$ that meet the conditions above.
 Note that $K_0$ is compact; we assume that $K$ comes with the product topology.
-Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:besic}) involving only terms in $F_n$.
+Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:basic}) involving only terms in $F_n$.
 Clearly,
 \[K_0\supset K_1\supset K_2\supset\ldots\]
 
@@ -178,6 +197,25 @@ Finally, \ref{eq:cat-inq} passes to the limit,
 so $\bar F_\infty$ is $\CAT(0)$.
 \qeds
 
+\paragraph{Proof of \ref{thm:finite-cat+cbb} in the $\bm{\CBB(0)}$ case.}
+The $\CBB(0)$ case follows the same line with couple of exceptions.
+In the definition of $K_0$, we assume that
+\[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
+(this inequality is used instead of $[v,w]\le M$).
+And instead of completion $\bar F_\infty$ we have to pass to its ultrcompletion $F_\infty^\omega$.
+\qeds
+
+\paragraph{Proof of \ref{thm:bilip}.}
+Fix the labels and identify $A\le B$ with the coefficient vector of $A-B$.
+The midpoint-free formal inequalities are closed under addition and positive rational scaling.
+By \ref{thm:finite-cat+cbb} and separation, their closure is the cone of all quadratic inequalities valid in the given class.
+Taking positive and negative parts is continuous, so $A\le L\cdot B$ passes to the limit.
+Restoring common terms in $A$ and $B$ preserves this inequality since $L \ge 1$.
+
+By \cite[Prop. 3]{ANN}, the condition is therefore equivalent to each finite subset of $\spc{X}$ admitting embeddings with
+distortion at most $L + \varepsilon$ for every $\varepsilon > 0$.
+An ultralimit over finite subsets as $\varepsilon \to 0$ gives the assertion \cite[Remark 4]{ANN}.
+\qeds
 
 \paragraph{Acknowledgments.}
 The second author thanks OpenAI for free access to its models under the ChatGPT for Academic Researchers program.
