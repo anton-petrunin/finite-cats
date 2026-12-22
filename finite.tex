@@ -29,8 +29,8 @@ pdfauthor={\theauthors}}
 \begin{abstract}
 We give an explicit sequence of linear inequalities in squared distances
 that characterize finite subsets of $\CAT(0)$ spaces.
-All these inequalities are obtained from the midpoint inequality
-by a simple algebraic procedure.
+A simple algebraic procedure produces these inequalities
+from the midpoint inequality and the nonnegativity of squared distances.
 \end{abstract}
 
 \section{Introduction}
@@ -64,12 +64,12 @@ This way we might get a \emph{midpoint-free} formal inequality;
 that is, after cancellation all remaining terms have degree one.
 For example, the quadrilateral inequality can be encoded as
 \begin{align*}
-[x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&\le 0.
+[x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&\ge 0.
 \intertext{It is a half of sum of the following basic rows}
-2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]&\le 0,\\
-2\cdot[y,v]+2\cdot[y,w]-[v,w]-4\cdot [\langle vw\rangle,y]&\le 0,\\
-4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y]-8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 0,\\
-8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 0.
+2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]&\ge 0,\\
+2\cdot[y,v]+2\cdot[y,w]-[v,w]-4\cdot [\langle vw\rangle,y]&\ge 0,\\
+4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y]-8\cdot [\langle vw\rangle,\langle xy\rangle]&\ge 0,\\
+8\cdot [\langle vw\rangle,\langle xy\rangle]&\ge 0.
 \end{align*}
 
 Observe that if we use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space, and label recursively label midpoints by formal midpoints,
@@ -92,12 +92,14 @@ Suppose now that an $F_1$-table $T$ meets all midpoint-free formal inequalities.
 Note that $T(v,w)\ge 0$ for any $v,w\in F_1$.
 
 \parit{Assignment.}
-We will assign a real value to expressions $[v,w]$ for every two terms $v,w\in F_\infty$ such that $[v,w]\z=T(v,w)$ if $v,w\in F_1$ and the assignmenst meets all formal inequalities.
+We will assign a real value to expressions $[v,w]$ for every two terms $v,w\in F_\infty$ such that
+the assignmenst meets all formal inequalities,
+$[v,w]\z=T(v,w)$ for any $v,w\in F_1$,
+and $[v,v]=0$ and $[v,w]=[w,v]$ for any $v,w\in F_\infty$.
 
 Let $M$ be the largest entry of $T$.
-Consider the space $K_0$ of all assignments of values in $[0,M]$
-to the symbols $[v,w]$ that agree with $T$ on the labels.
-Note that $K_0$ is compact.
+Let $K_0$ be the space of assignments with values in $[0,M]$ that meet the conditions above.
+Note that $K_0$ is compact; we assume that $K$ comes with the product topology.
 Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:besic}) involving only terms in $F_n$.
 Clearly,
 \[K_0\supset K_1\supset K_2\supset\ldots\]
@@ -133,10 +135,9 @@ This defines $\gamma(t)$ for any dyadic rational $t\in [0,1]$;
 repeatedly applying \ref{eq:cat-inq}, we also get
 \[|x-\gamma(t)|^2\le (1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2.\]
 
-Applying this inequality to a sequence $t_n\to \tfrac{|x-v|}{|x-v|+|x-w|}$,
+Applying this inequality to an appropriate sequence $t_n$,
 we get the triangle inequality $|v-w|\le |x-v|+|x-w|$.
 Thus $F_\infty$ is a semimetric space.
-
 
 \parit{Completion.}
 Let us pass to the metric space corresponding to $F_\infty$, but keep the same notation $F_\infty$.
