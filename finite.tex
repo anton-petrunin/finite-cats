@@ -27,26 +27,38 @@ pdfauthor={\theauthors}}
 \maketitle
 
 \begin{abstract}
-We give an explicit sequence of linear inequalities in squared distances
-that characterize finite subsets of $\CAT(0)$ spaces.
-A simple algebraic procedure produces these inequalities
-from the midpoint inequality and the nonnegativity of squared distances.
+We construct two sequences of inequalities
+chcarctarizing finite subsets of geodesic $\CAT(0)$ and $\CAT(0)$ spaces.
+The construction is given by explicit algebraic procedure that starts from the midpoint inequality.
+
+These sequences give a semi-decision procedure for nonembeddability of a finite metric space in a geodesic $\CAT(0)$ or $\CAT(0)$ spaces.
 \end{abstract}
 
 \section{Introduction}
 
-The following inequality
-\[2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2-4\cdot |\langle vw\rangle-x|^2\ge0
-\eqlbl{eq:cat-inq}\]
-holds in for any three points $x$, $v$, and $w$ in a geodesic $\CAT(0)$ space;
-here $\langle xy\rangle$ stands for a midpoint of $x$ and $y$, and $|\ -\ |$ denotes the distance.
+We assume that the reader is familiar with $\CAT(0)$ and/or $\CBB(0)$ spaces.
 
-Conversely, a geodesic space is $\CAT(0)$ if for any pair
-of points $v,w$ one can choose a midpoint $\langle vw\rangle$
-such that \ref{eq:cat-inq} holds for all $x$.
+
+\paragraph{Midpoint comparison.}
+Let us dnote by $|v-w|$ the distance between points $v$ and $w$, and let $\langle vw\rangle$ be any midpoint between them.
+
+Recall that a geodesic space is $\CAT(0)$ if and only~if
+\[0\le 4\cdot|\langle vw\rangle-x|^2
+\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
+\eqlbl{eq:cat-inq}\]
+for any three points $x$, $v$, and $w$ and any choice of the midpoint $\langle vw\rangle$.
+To get the characterization of $\CBB(0)$ spaces, interchange the last two expressions.
+\[0\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
+\le 4\cdot|\langle vw\rangle-x|^2.
+\eqlbl{eq:cbb-inq}\]
+
+In either line, the first inequality holds in any metric space.
+The second compares a median with the corresponding median of the Euclidean model triangle.
+By repeated bisection and continuity, midpoint comparison is equivalent to point-on-side comparison \cite[8.14(b) and 9.14(b)]{AKP}.
+Moreover, for each pair $v,w$ it suffices to choose one midpoint $\langle vw\rangle$ such that the corresponding inequality holds for all $x$ (compare \cite[8.19]{AKP}).
 
 \paragraph{Formal inequalities.}
-Let us retrive more inequalities from \ref{eq:cat-inq} by a formal algebaic procedure.
+Let us start with $\CAT(0)$ case and retrive more inequalities from \ref{eq:cat-inq} by a formal algebaic procedure.
 
 Start with a finite set of \emph{labels} $F_1$.
 Each label $v\in F_1$ is a \emph{term} of \emph{degree} one.
@@ -55,31 +67,44 @@ We assume that $\langle vw\rangle=\langle wv\rangle$ and its \emph{degree} is th
 The set of all terms of degree at most $n$ will be denoted by $F_n$, so $F_\infty$ is the set of all terms.
 
 For any two terms $v$ and $w$, introduce a formal symbol $[v,w]$.
-Given terms $x$, $v$, and $w$, we can write the following expressions
-\[[v,w]\ge 0\quad\text{and}\quad 2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]\ge 0;\eqlbl{eq:besic}\]
-we can add them, apply the identitities $[v,w]=[w,v]$ and $[v,v]=0$, multiply by a positive rationals, and do the usual cancellations.
-Any obtained expression will be called \emph{formal inequality}.
+Given terms $x$, $v$, and $w$, we can always write the following two formal inequalities:
+\[0\le 4\cdot [\langle vw\rangle,x]\le 2\cdot[x,v]+2\cdot[x,w]-[v,w].
+\eqlbl{eq:besic-cat}\]
+Furthermore, we can add them, apply the identitities $[v,w]=[w,v]$ and $[v,v]=0$, multiply by a positive rationals, and do the usual cancellations and carry-overs;
+any obtained expression will be called \emph{formal inequality}.
 
 This way we might get a \emph{midpoint-free} formal inequality;
 that is, after cancellation all remaining terms have degree one.
 For example, the quadrilateral inequality can be encoded as
 \begin{align*}
-[x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&\ge 0.
+[x,y]+[v,w]&\le [x,v]+[x,w]+[y,v]+[y,w].
 \intertext{It is a half of sum of the following basic rows}
-2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]&\ge 0,\\
-2\cdot[y,v]+2\cdot[y,w]-[v,w]-4\cdot [\langle vw\rangle,y]&\ge 0,\\
-4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y]-8\cdot [\langle vw\rangle,\langle xy\rangle]&\ge 0,\\
-8\cdot [\langle vw\rangle,\langle xy\rangle]&\ge 0.
+4\cdot [\langle vw\rangle,x]&\le 2\cdot[x,v]+2\cdot[x,w]-[v,w],\\
+4\cdot [\langle vw\rangle,y]&\le 2\cdot[y,v]+2\cdot[y,w]-[v,w],\\
+8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y],\\
+0&\le 8\cdot [\langle vw\rangle,\langle xy\rangle].
 \end{align*}
 
 Observe that if we use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space, and label recursively label midpoints by formal midpoints,
 then exachanging each expression $[v,w]$ by $|v-w|^2$ gives a valid inequality.
 
-A \emph{table} (or \emph{$F_1$-table}) is a function that returs a real number $T(v,w)$ for any $v,w\in F_1$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
-Further, we say that $T$ is a $\CAT(0)$ table if one can label some points of a geodesic $\CAT(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
+We may perform the same manipulations starting from
+\[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w]\le 4\cdot [\langle vw\rangle,x],
+\eqlbl{eq:besic-cbb}\]
+obtaining a family of inequalities that valid in any $\CBB(0)$ space.
+
+\paragraph{Tables.}
+Recall that $F_1$ is a finite set.
+
+A \emph{table} (or \emph{$F_1$-table}) is a function $T\colon F_1\times F_1\to \mathbb{R}$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
+
+We say that $T$ is a $\CAT(0)$ ($\CBB(0)$) table if one can label some points of a geodesic $\CAT(0)$ space (respectively, a geodesic $\CBB(0)$ space) by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
 
 \begin{thm}{Theorem}\label{thm:finite-cat}
-A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities.
+A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
+obtained from \ref{eq:besic-cat}.
+
+The same holds for $\CBB(0)$ and \ref{eq:besic-cbb}.
 \end{thm}
 
 
