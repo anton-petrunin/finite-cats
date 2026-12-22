@@ -27,7 +27,10 @@ pdfauthor={\theauthors}}
 \maketitle
 
 \begin{abstract}
-We produce a sequence of inequalities
+We give an explicit sequence of linear inequalities in squared distances
+that characterize finite subsets of $\CAT(0)$ spaces.
+All these inequalities are obtained from the midpoint inequality
+by a simple algebraic procedure.
 \end{abstract}
 
 \section{Introduction}
@@ -37,6 +40,7 @@ The following inequality
 \eqlbl{eq:cat-inq}\]
 holds in for any three points $x$, $v$, and $w$ in a geodesic $\CAT(0)$ space;
 here $\langle xy\rangle$ stands for a midpoint of $x$ and $y$, and $|\ -\ |$ denotes the distance.
+
 Conversely, a geodesic space is $\CAT(0)$ if for any pair
 of points $v,w$ one can choose a midpoint $\langle vw\rangle$
 such that \ref{eq:cat-inq} holds for all $x$.
@@ -52,30 +56,30 @@ The set of all terms of degree at most $n$ will be denoted by $F_n$, so $F_\inft
 
 For any two terms $v$ and $w$, introduce a formal symbol $[v,w]$.
 Given terms $x$, $v$, and $w$, we can write the following rows
-\[[v,w]\quad\text{and}\quad 2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x];\]
-we can add them, multiply by a positve rationals, apply the identitities $[v,w]=[w,v]$, $[v,v]=0$, and the usual cancelations.
+\[[v,w]\quad\text{and}\quad 2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x];\eqlbl{eq:besic}\]
+we can add them, apply the identitities $[v,w]=[w,v]$ and $[v,v]=0$, multiply by a positive rationals, and do the usual cancellations.
 Any obtained expression will be called \emph{formal inequality}.
 
 This way we might get a \emph{midpoint-free} formal inequality;
 that is, after cancellation all remaining terms have degree one.
 For example, the quadrilateral inequality can be encoded as
 \begin{align*}
-[x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&
-\intertext{is a half of sum of the following:}
-2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]&,\\
-2\cdot[y,v]+2\cdot[y,w]-[v,w]-4\cdot [\langle vw\rangle,y]&,\\
-4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y]-8\cdot [\langle vw\rangle,\langle xy\rangle]&,\\
-8\cdot [\langle vw\rangle,\langle xy\rangle]&.
+[x,v]+[x,w]+[y,v]+[y,w]-[x,y]-[v,w]&\le 0.
+\intertext{It is a half of sum of the following basic rows}
+2\cdot[x,v]+2\cdot[x,w]-[v,w]-4\cdot [\langle vw\rangle,x]&\le 0,\\
+2\cdot[y,v]+2\cdot[y,w]-[v,w]-4\cdot [\langle vw\rangle,y]&\le 0,\\
+4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y]-8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 0,\\
+8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 0.
 \end{align*}
 
-Observe that if we use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space,
-then exachanging each expression $[v,w]$ by $|v-w|^2$ and adding $\ge 0$ at the end gives a valid inequality.
+Observe that if we use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space, and label recursively label midpoints by formal midpoints,
+then exachanging each expression $[v,w]$ by $|v-w|^2$ gives a valid inequality.
 
-An \emph{$F_1$-table} is a function that returs a real number $T(v,w)$ for any $v,w\in F_1$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
+A \emph{table} (or \emph{$F_1$-table}) is a function that returs a real number $T(v,w)$ for any $v,w\in F_1$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
 Further, we say that $T$ is a $\CAT(0)$ table if one can label some points of a geodesic $\CAT(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
 
 \begin{thm}{Theorem}\label{thm:finite-cat}
-An $F_1$-table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities.
+A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities.
 \end{thm}
 
 
@@ -84,40 +88,38 @@ An $F_1$-table is $\CAT(0)$ if and only if it meets all midpoint-free formal ine
 The only-if part follows since any formal inequality corresponds to a valid inequality in every geodesic $\CAT(0)$ space;
 in particular, it holds for midpoint-free inequalities.
 
-Suppose now that $T$ meets all midpoint-free formal inequalities.
+Suppose now that an $F_1$-table $T$ meets all midpoint-free formal inequalities.
 Note that $T(v,w)\ge 0$ for any $v,w\in F_1$.
 
 \parit{Assignment.}
-We will assign a real value to expressions $[v,w]$ for every two terms $v$ and $w$ such that $[v,w]\z=T(v,w)$ if $v,w\in F_1$ and the assignmenst meets all formal inequalities.
+We will assign a real value to expressions $[v,w]$ for every two terms $v,w\in F_\infty$ such that $[v,w]\z=T(v,w)$ if $v,w\in F_1$ and the assignmenst meets all formal inequalities.
 
 Let $M$ be the largest entry of $T$.
 Consider the space $K_0$ of all assignments of values in $[0,M]$
 to the symbols $[v,w]$ that agree with $T$ on the labels.
 Note that $K_0$ is compact.
-Let $K_n\subset K_0$ be defined by the formal inequalities
-involving only $F_n$.
+Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:besic}) involving only terms in $F_n$.
 Clearly,
 \[K_0\supset K_1\supset K_2\supset\ldots\]
 
-Let us show that $K_n$ is nonempty.
+Let us show that $K_n\ne\varnothing$ for every positive integer $n$.
+By the finite intersection property, this will imply that $K_\infty=\bigcap_n K_n\ne\varnothing$ is nonempty.
+
 First disregard the upper bound $M$.
 By the one-dimensional Helly theorem, we can eliminate one unknown at a time by comparing each of its lower bounds with each of its upper bounds.
 Observe that this procedure produces only formal inequalities.
 Thus we arrive at a finite system of midpoint-free formal inequalities.
 By assumption, all of them hold.
 Therefore the original system has a solution.
-
 Now, since
 \[[\langle vw\rangle,x]\le\tfrac12\cdot([v,x]+[w,x]),\]
 induction on the sum of degrees shows that all the entries of this solution are at most $M$.
 
-To assign a realnumber to each expression $[v,w]$, we can choose an element of $K_\infty=\bigcap_n K_n$.
+The required assignment to each expression $[v,w]$, is defined by an element of $K_\infty$.
 
 \parit{Metric.}
-Since $[v,w]\ge 0$, we can set
-\[|v-w|\df\sqrt{[v,w]}.\]
-Let us show that this defines a semimetric on $F_\infty$,
-and furthermore, passing to its metric space and completion we get a geodesic $\CAT(0)$ space.
+Since $[v,w]\ge 0$, we can set $|v-w|\df\sqrt{[v,w]}$.
+Let us show that this defines a semimetric on $F_\infty$.
 
 By construction, \ref{eq:cat-inq} holds for any $x$, $v$, and $w$ in $F_\infty$.
 Substituting $v$, $w$, and $\langle vw\rangle$ for $x$, we get
@@ -127,23 +129,33 @@ Choose two terms $v$ and $w$;
 define
 \[\gamma(0)=v,\quad \gamma(1)=w,\quad\text{and}\quad\gamma(\tfrac k{2^n})=\langle \gamma(\tfrac {k-1}{2^n})\,\gamma(\tfrac {k+1}{2^n})\rangle\]
 assuming that $\tfrac k{2^n}\in [0,1]$, where $n$ is integer and $k$ is odd.
-Recessively applying \ref{eq:cat-inq}, we get
-\[|x-\gamma(t)|^2\le (1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2\]
-for any dyadic rational $t\in [0,1]$.
-This implies the triangle inequality follows.
-Thus $F_\infty$ is a semimetric space; let us pass to the corresponding metric space, but keep the same notation $F_\infty$.
+This defines $\gamma(t)$ for any dyadic rational $t\in [0,1]$;
+repeatedly applying \ref{eq:cat-inq}, we also get
+\[|x-\gamma(t)|^2\le (1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2.\]
+
+Applying this inequality to a sequence $t_n\to \tfrac{|x-v|}{|x-v|+|x-w|}$,
+we get the triangle inequality $|v-w|\le |x-v|+|x-w|$.
+Thus $F_\infty$ is a semimetric space.
+
 
 \parit{Completion.}
-Consider the completion $\bar F_\infty$ of $F_\infty$.
-Note that any two points $v,w\in F_\infty$ are connected by a geodesic in $\bar F_\infty$ --- the closure of $\gamma$ constructed above is a geodesic.
+Let us pass to the metric space corresponding to $F_\infty$, but keep the same notation $F_\infty$.
+Applying \ref{eq:cat-inq} twice, we get
+\[2\cdot|\langle xv\rangle-\langle xw\rangle|
+\le |v-w|.\]
+Hence the midpoint operation extends continuously
+to the completion $\bar F_\infty$.
+Now $\bar F_\infty$ is complete and has midpoints.
+By Menger's lemma, $\bar F_\infty$ is geodesic.
 
-If $\gamma_1$ and $\gamma_2$ are two geodesics as above, then the function $t\mapsto |\gamma_1(t)-\gamma_2(t)|$.
-Hence he constructed geodesics continuously defined by their endpoints, so $\bar F_\infty$ is geodesic.
-Finally \ref{eq:cat-inq} holds at points in $F_\infty$.
-Since $F_\infty$ is dense in $\bar F_\infty$, it holds in $\bar F_\infty$ as well.
+Finally, \ref{eq:cat-inq} passes to the limit,
+so $\bar F_\infty$ is $\CAT(0)$.
 \qeds
 
 
+\paragraph{Acknowledgments.}
+The second author thanks OpenAI for free access to its models under the ChatGPT for Academic Researchers program.
+We used AI (GPT-6.3 Astra) at all stages of this work.
 
 
 {\sloppy
