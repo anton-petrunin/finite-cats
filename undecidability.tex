@@ -1,0 +1,199 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{paper-en}
+\usepackage{acts}
+
+\def\ge{\geqslant}
+\def\le{\leqslant}
+
+\begin{document}
+
+
+\begin{thm}{Question}
+Is there an algorithm that decides whether a given finite metric space
+admits an isometric embedding into a geodesic $\CAT(0)$ space?
+\end{thm}
+
+Strictly speaking, the question is not well posed.
+Indeed, how do we feed a real number to an algorithm?
+However, the answer is negative even if all squared distances are taken from a fixed finite set $D$ of rational numbers.
+In this case the question makes perfect sense.
+
+In fact, we will construct a 4-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ such that the problem remains undecidable even if we are told that the given space either embeds isometrically into $\spc Z$ or does not embed isometrically into any geodesic $\CAT(0)$ space.
+
+\paragraph{Plan of the proof.}
+Choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem.
+Such a presentation exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
+We assume that $S$ is symmetric, so that together with each $s$ it contains its formal inverse $s^{-1}$.
+We also include $s\cdot s^{-1}$ in $R$ for each $s\in S$.
+The elements of $S$ will be called \emph{letters}.
+A \emph{word} is a finite string of letters.
+
+Given a word $w$, we will effectively construct a finite list $\mathfrak{M}_w$ of finite metric spaces
+with squared distances in a finite set $D$ such that
+\begin{itemize}
+\item If $w=1$ in $G$, then no member of $\mathfrak{M}_w$ embeds isometrically into a geodesic $\CAT(0)$ space.
+\item If $w\ne 1$ in $G$, then at least one member of $\mathfrak{M}_w$ embeds isometrically into~$\spc Z$, which is a fixed in advance geodesic $\CAT(0)$ space.
+\end{itemize}
+Notice that an algorithm solving the embedding problem would solve the word problem in $G$.
+Indeed, run it on all members of the list in parallel.
+Stop as soon as one answer is yes or all answers are no.
+
+It remains to construct $\spc Z$ and the lists $\mathfrak M_w$ and verify the required properties.
+The construction of $\spc Z$ proceeds in a few stages.
+
+We start with an isometric action of $G$ on an infinite $\CAT(1)$ graph $\Sigma$ and consider the Euclidean cone $F$ over $\Sigma$.
+Every edge of $\Sigma$ has length $\tfrac\pi3$, so every cycle has at least 6 edges.
+The action must satisfy the following two conditions.
+\begin{enumerate}[(1)]
+\item For any vertex $p$ and any nontrivial element $g\in G$, we have
+\[|p-g\cdot p|\ge\pi.\]
+\item There is a finite set of vertices $p_1,\dots,p_n$ such that for each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices of this set.
+\end{enumerate}
+
+These two properties will play a key role in the proof.
+The first property makes any vertex and its image under a nontrivial group element opposite in $F$.
+The second property implies that the convex hull of the tip and the unit points on the rays $p_1,\dots,p_n$ contains a nontrivial initial segment of every ray in their $G$-orbits.%
+\footnote{This part is closely related to the construction of a 3-point set with noncompact closed convex hull in a $\CAT(0)$ space, see \cite{goodwin2026,lytchak2026}.}
+
+Next, consider the 4-dimensional cone
+\[K=\set{(x,y,f)\in \RR\times\RR\times F}{0\le |f|\le y},\]
+where $|f|$ denotes the distance from $f\in F$ to the tip of $F$.
+Over each point $(x,1)$ in the half-plane we see a copy of the closed unit ball in $F$ centered at its tip.
+Denote this ball by $F_1$.
+
+The cone $\spc Z$ is glued from several copies of $K$.
+We glue pairs of copies along the inverse images of the sectors
+$0\le y\le\pm c\cdot x$ in the half-plane, for a suitable constant $c>0$.
+
+Note that a shift along the $x$-axis in a copy of $K$ naturally extends to a short map of $\spc Z$
+(one can realize it by the gradient flow of a suitable Busemann function on $\spc Z$).
+
+By arranging the gluings appropriately, we can realize the action of each letter on one fixed copy of $F_1$ by a composition of such shifts.
+
+It remains to describe the list of metric spaces $\mathfrak{M}_w$.
+Each space in $\mathfrak M_w$ consists of a main part and a decoration.
+In our model, the main part lies in~$F_1$.
+The decoration records the intermediate steps of the shifts
+and allows us to recover the action of the letters on the marked points
+after passing to a tangent cone in an arbitrary realization.
+This part is technical but straightforward.
+
+We hope this helps the reader decide whether to read on.
+
+{\sloppy
+\def\emph{\textit}
+\printbibliography[heading=bibintoc]
+\fussy
+}
+
+\end{document}
+
+
+
+
+
+that
+
+
+
+Now we produce a new cone $Z$
+
+
+We place a ball about its tip in a larger cone $\spc Z$ so that each letter $a$ acts on the ball by a composition $T_a$ of short maps of the form
+\[\tau_b(x)=2\cdot\langle xb\rangle.\]
+Here we take the midpoint of $x$ and $b$ and double it with respect to the tip of $\spc Z$.
+We can record each step by specifying distances.
+By adding the midpoints between the tip and all marked points we can pass from any realization to one in a tangent cone.
+
+Why a list?
+Even to tell whether two marked points coincide, we might have to solve the word problem.
+But we can list all tables with entries in $D\cup\{0\}$ that meet our requirements.
+
+Mark the center $E$ of the ball and finitely many points $P_i$ on its sphere.
+Write $T_{uv}=T_u\circ T_v$.
+We require $T_a(E)=E$ for each letter $a$ and $T_r(P_i)=P_i$ for each $r\in R$ and each $i$.
+Being short, $T_r$ fixes the convex hull of $E$ and all the $P_i$.
+But to erase $r$ in $urv$, we need $T_r$ to fix $T_v(x)$, which may lie outside this hull.
+
+Here is where we use the geometry of $\spc F$.
+Let $H_t$ be the convex hull of $E$ and the points a fraction $t$ of the way from $E$ to the $P_i$.
+By prescribing one rhombus for each $a$ and $i$ we will force $T_a(H_{t/2})\subset H_t$ for every letter $a$ and all $0<t\le 1$.
+
+If $w=1$ and the longest word in a proof of this equality has $n$ letters, then $T_w$ fixes $H_{2^{-n}}$.
+We need not know $n$.
+We simply require $E$ to be the midpoint of $P_1$ and $T_w(P_1)$.
+Then $T_w$ cannot fix any point of $EP_1$ other than $E$.
+
+\paragraph{The small cone.}
+The idea of the construction comes from the examples of noncompact closed convex hulls due to \href{https://arxiv.org/abs/2609.06455}{Ariel Goodwin} and \href{https://arxiv.org/abs/2609.12189}{Alexander Lytchak}.
+
+\begin{thm}{Lemma}\label{lem:small-cone}
+Let $G$ be a group with a finite set of generators $S$.
+Then $G$ acts by isometries $L_g$ on a Euclidean $\CAT(0)$ cone $\spc F$ fixing its tip $0$.
+Moreover, one can choose a nonempty finite family of unit vectors $v_i\in\spc F$, $i\in I$, such that
+\begin{itemize}
+\item $|v_i-L_gv_i|=2$ for any $i$ and any $g\ne 1$,
+\item for each $a\in S^{\pm1}$ and $i\in I$ one can choose $j,k\in I$ so that
+\[|v_j-L_av_i|=|v_k-L_av_i|=1,\qquad |v_j-v_k|=\sqrt3.\]
+\end{itemize}
+All squared distances between the vectors $L_gv_i$ belong to $\{0,1,3,4\}$.
+One can find $I$ and the indices $j,k$ from the alphabet $S^{\pm1}$ alone.
+\end{thm}
+
+\parit{Proof.}
+Take the incidence graph $\Gamma$ of the projective plane over the field with $p$ elements, where $p$ is an odd prime, $p>4\cdot|S^{\pm1}|$.
+This graph is bipartite and has no quadrangles since two points determine a unique line.
+
+Orient the edges along an Euler circuit.
+Of the $\tfrac{p+1}2$ edges entering each vertex, label two by each letter and the rest by~1.
+
+Denote by $I$ the vertex set of $\Gamma$.
+Construct a graph $\spc Y$ on $G\times I$ using the following rule for lifting edges of $\Gamma$.
+\[j\xrightarrow{\ a\ }i
+\qquad\longmapsto\qquad
+(g,j)\xrightarrow{\ a\ }(ga,i)
+\quad\text{for all }g\in G.\]
+Since we multiply on the right, the left shifts $L_h(g,i)=(hg,i)$ act on $\spc Y$.
+
+Forget the orientations and give each edge length $\tfrac\pi3$.
+Since $\spc Y$ covers $\Gamma$, it has no cycles shorter than $2\cdot\pi$.
+Cut all distances at $\pi$, including distances between components.
+Any triangle of perimeter less than $2\cdot\pi$ lies in a tree.
+Thus $\spc Y$ is $\CAT(1)$ and $\spc F=\operatorname{Cone}\spc Y$ is $\CAT(0)$.
+
+Let $v_i$ be the unit vector in the direction $(1,i)$.
+The possible angles between the vectors $L_gv_i$ are $0$, $\tfrac\pi3$, $\tfrac{2\cdot\pi}3$, and $\pi$.
+Distinct lifts of $i$ are at least three edges apart.
+Indeed, a closed walk of one or two edges in $\Gamma$ must retrace an edge, and so must its lift.
+Thus $|v_i-L_gv_i|=2$ for $g\ne 1$.
+
+Let $j$ and $k$ be the initial vertices of the two edges labeled by $a$ ending at $i$.
+Their lifts ending at $(a,i)$ form a shortest path.
+In the flat sector over this path the points $0,v_j,L_av_i,v_k$ form a rhombus made of two unit equilateral triangles.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thin,>=stealth, every node/.style={font=\small}]
+  \draw[->] (-1.55,.43) -- node[above] {$a$} (-.06,-.38);
+  \draw[->] ( 1.55,.43) -- node[above] {$a$} ( .06,-.38);
+  \fill (-1.55,.43) circle(1.25pt) node[above] {$(1,j)$};
+  \fill (1.55,.43) circle(1.25pt) node[above] {$(1,k)$};
+  \fill (0,-.41) circle(1.25pt) node[below] {$(a,i)$};
+  \begin{scope}[xshift=5cm]
+    \draw (0,.76) -- (-1.316,0) -- (0,-.76) -- (1.316,0) -- cycle (0,.76)--(0,-.76);
+    \draw[dashed] (-1.316,0) -- (1.316,0);
+    \fill (0,.76) circle(1.25pt) node[above] {$0$};
+    \fill (-1.316,0) circle(1.25pt) node[left] {$v_j$};
+    \fill (1.316,0) circle(1.25pt) node[right] {$v_k$};
+    \fill (0,-.76) circle(1.25pt) node[below] {$L_av_i$};
+    \fill (0,0) circle(1.1pt);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent
+Since its diagonals bisect each other, $\tfrac12\cdot L_av_i=\langle v_j\,v_k\rangle$.
+\qeds
+
+Set $H=\operatorname{Conv}(\{0\}\cup\{v_i:i\in I\})$.
+By the last equality,
+\[L_a(\tfrac12\cdot H)\subset H,\qquad\text{and hence}\qquad L_w(2^{-n}\cdot H)\subset H\]
+for any letter $a$ and any word $w$ of length $n$.

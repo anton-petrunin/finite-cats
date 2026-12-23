@@ -120,7 +120,7 @@ with only positive coefficients no symbol $[v,w]$ on both sides.
 Let $L\ge 1$.
 A metric space $\spc{X}$ embeds with distortion at most $L$ into a
 $\CAT(0)$ space if and only if every finite tuple in $\spc{X}$ satisfies
-$A\le L\cdot B$ for each midpoint-free formal inequality $A\le B$ reduced form from obtained from basic inequalities \ref{eq:basic-cat}.
+$A\le L^2\cdot B$ for each midpoint-free formal inequality $A\le B$ reduced form from obtained from basic inequalities \ref{eq:basic-cat}.
 
 The same holds for $\CBB(0)$ and \ref{eq:basic-cbb}.
 \end{thm}
@@ -144,7 +144,7 @@ and $[v,v]=0$ and $[v,w]=[w,v]$ for any $v,w\in F_\infty$.
 Let $M$ be the largest entry of $T$.
 Let $K_0$ be the space of assignments with values in $[0,M]$ that meet the conditions above.
 Note that $K_0$ is compact; we assume that $K$ comes with the product topology.
-Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:basic}) involving only terms in $F_n$.
+Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:basic-cat}) involving only terms in $F_n$.
 Clearly,
 \[K_0\supset K_1\supset K_2\supset\ldots\]
 
@@ -209,7 +209,7 @@ And instead of completion $\bar F_\infty$ we have to pass to its ultrcompletion 
 Fix the labels and identify $A\le B$ with the coefficient vector of $A-B$.
 The midpoint-free formal inequalities are closed under addition and positive rational scaling.
 By \ref{thm:finite-cat+cbb} and separation, their closure is the cone of all quadratic inequalities valid in the given class.
-Taking positive and negative parts is continuous, so $A\le L\cdot B$ passes to the limit.
+Taking positive and negative parts is continuous, so $A\le L^2\cdot B$ passes to the limit.
 Restoring common terms in $A$ and $B$ preserves this inequality since $L \ge 1$.
 
 By \cite[Prop. 3]{ANN}, the condition is therefore equivalent to each finite subset of $\spc{X}$ admitting embeddings with
