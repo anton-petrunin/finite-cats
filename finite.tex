@@ -33,7 +33,7 @@ The construction is given by explicit algebraic procedure that starts from the m
 
 All the inequalities linear in squared distances with rational coefficients.
 For finite metric spaces with rational squared distances,
-each sequence gives a semi-decision procedure
+each sequence gives a readily implementable semi-decision procedure
 for nonembeddability in the corresponding class.
 \end{abstract}
 
@@ -113,8 +113,15 @@ obtained from \ref{eq:basic-cat}.
 The same holds for $\CBB(0)$ and \ref{eq:basic-cbb}.
 \end{thm}
 
+The theorem gives a semialgorithm for detecting nonembeddability.
+Existance of such semialgorithm is not hard.
+Our version has the advantage of being readily implementable.
+Indeed, each step amounts to solving a linear programming problem.
+Moreover, for any fixed degree, the corresponding test takes polynomial time in the size of the input.
+
 Every formal inequality can be written in а \emph{reduced form}
 with only positive coefficients no symbol $[v,w]$ on both sides.
+By \cite[Proposition 3 and Remark 4]{ANN} we get the following.
 
 \begin{thm}{Corollary}\label{thm:bilip}
 Let $L\ge 1$.
@@ -205,19 +212,8 @@ In the definition of $K_0$, we assume that
 And instead of completion $\bar F_\infty$ we have to pass to its ultrcompletion $F_\infty^\omega$.
 \qeds
 
-\paragraph{Proof of \ref{thm:bilip}.}
-Fix the labels and identify $A\le B$ with the coefficient vector of $A-B$.
-The midpoint-free formal inequalities are closed under addition and positive rational scaling.
-By \ref{thm:finite-cat+cbb} and separation, their closure is the cone of all quadratic inequalities valid in the given class.
-Taking positive and negative parts is continuous, so $A\le L^2\cdot B$ passes to the limit.
-Restoring common terms in $A$ and $B$ preserves this inequality since $L \ge 1$.
-
-By \cite[Prop. 3]{ANN}, the condition is therefore equivalent to each finite subset of $\spc{X}$ admitting embeddings with
-distortion at most $L + \varepsilon$ for every $\varepsilon > 0$.
-An ultralimit over finite subsets as $\varepsilon \to 0$ gives the assertion \cite[Remark 4]{ANN}.
-\qeds
-
 \paragraph{Acknowledgments.}
+The first author thanks Saint Petersburg State University for supporting this research (Pure ID 161726127, application ID 159547043).
 The second author thanks OpenAI for free access to its models under the ChatGPT for Academic Researchers program.
 We used AI (GPT-6.3 Astra) at all stages of this work.
 
