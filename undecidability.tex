@@ -82,52 +82,80 @@ We hope this helps the reader decide whether to read on.
 \section{Two cones}
 
 \paragraph{$\bm{\Sigma}$ and $\bm{F}$.}
-The idea of the construction comes from the examples of noncompact closed convex hulls due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
+The idea of the construction comes from the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
 
 \begin{thm}{Lemma}\label{lem:small-cone}
-Given a group $G$ with a finite set of generators $S$, there is a graph $\Sigma$ with a finite set of vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
+Given a group $G$ with a finite set of generators $S$, there is a connected graph $\Sigma$ with a finite set of vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
 \begin{enumerate}[(a)]
 \item\label{lem:small-cone:6} Any cycle in $\Sigma$ has at least 6 edges.
-\item For any nontrivial element $g\in G$ and any vertex $p$
-any path from $p$ to $g\cdot p$ has ate least 3 edges.
-\item For any vertex $p$ in $\Sigma$ can be written as $g\cdot p_i$ for some $g\in G$.
-\item for each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices of this set.
+\item\label{lem:small-cone:rhombus} For any nontrivial element $g\in G$ and any vertex $p$,
+every path from $p$ to $g\cdot p$ has at least 3 edges.
+\item\label{lem:small-cone:fund-dom} Every vertex of $\Sigma$ can be written as $g\cdot p_i$ for some $g\in G$ and some $i$.
+\item\label{lem:small-cone:path} For each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices $p_j$ and $p_k$ of the given set.
 \end{enumerate}
 \end{thm}
 
 \parit{Proof.}
-Let $\Gamma$ be the incidence graph of the projective plane over the field with large prime number of elements, say bigger than $10\cdot|S|$.
+Let $\Gamma$ be the incidence graph of the projective plane over the field with huge prime number of elements, say bigger than $10\cdot|S|$.
 This graph is bipartite and has no quadrangles since two points determine a unique line.
 
-Choose an Euler circuit in $\Gamma$; it defiens an orentation on $\Gamma$.
-For each vertex $p$ and letter $a$,
-label two edges entering $p$ by $a$;
-the remaining edges label by~$1$.
+Orient the edges of $\Gamma$ along an Euler circuit.
+Reserve the edges by which the circuit first reaches each new vertex; they form a spanning tree.
+At each vertex we still have at least $2\cdot|S|$ incoming edges to label.
+Label two of them by each $s\in S$.
+Label all other edges, including those of the tree, by~$1$.
 
-Dentote by $\Vert\Gamma$ the set of vertices of $\Gamma$.
-Construct a labeled orgraph $\Sigma$ with $\Vert\Sigma=G\times \Vert\Gamma$ using the following rule for any $a\in S$.
-\[j\xrightarrow{a}i
-\qquad\Leftrightarrow\qquad
+Number the vertices of $\Gamma$ from $1$ to $n$.
+Construct a graph $\Sigma$ with $\Vert\Sigma\z=G\times\Vert\Gamma$ by lifting each edge of $\Gamma$, including those labeled by $1$, according to the rule
+\[\text{if}\qquad
+j\xrightarrow{a}i,
+\quad\text{then}\qquad
 (g,j)\xrightarrow{a}(g\cdot a,i)
-\quad\text{for all}\quad g\in G.\]
-Note that $h\cdot(g,i)=(h\cdot g,i)$ defiens a left action on $\Sigma$.
-It remains to forget orientation and labeling.
+\quad\text{for all }g\in G.\]
+Note that $h\cdot(g,i)=(h\cdot g,i)$ defines a left action on $\Sigma$.
+Forget the orientations and labels.
+
+The tree connects all vertices with the same first coordinate, and the letters generate $G$.
+Hence $\Sigma$ is connected.
+The projection $\Sigma\to\Gamma$ is a covering.
+Thus \ref{lem:small-cone:6} holds, and so does \ref{lem:small-cone:rhombus}, since a shortest path between distinct lifts of a vertex projects to a closed walk with no backtracking.
+
+Set $p_i=(1,i)$.
+Then \ref{lem:small-cone:fund-dom} is clear.
+For \ref{lem:small-cone:path}, take the two edges labeled by $s$ entering $i$.
+If they start at $j$ and $k$, their lifts ending at $(s,i)$ start at $p_j$ and $p_k$.
+In particular, $j$ and $k$ can be found from the labeled graph $\Gamma$ alone.
 \qeds
 
 \begin{thm}{Proposition}\label{prop:small-cone}
 Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $F$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts F$ such that
 \begin{enumerate}[(a)]
-\item The convex hull of $\{p_1,\dots,p_n\}$ contains a short geodsic from the tip $0$ of $F$ in every direction.
-\item $0$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
+\item\label{prop:small-cone:H} For each $s\in S$ and each $i$, there are $j,k$ such that
+\[|p_j-s\cdot p_i|=|p_k-s\cdot p_i|=1,\qquad |p_j-p_k|=\sqrt3.\]
+\item\label{prop:small-cone:opposite} $0$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
 \end{enumerate}
 \end{thm}
 
-\parit{Proof.}
-Take $\Sigma$ from \ref{lem:small-cone} give each edge length $\tfrac\pi3$;
-note that $\Sigma$ is $\CAT(1)$ and
-pass to Euclidean cone $\spc F=\Cone\Sigma$ is $\CAT(0)$.
+If $H$ denotes the convex hull of $\{p_1,\dots,p_n\}$, then \ref{prop:small-cone:H} implies that
+\[\tfrac 12\cdot (s\cdot H)\subset H\]
+for any $s\in S$;
+here multiplication by $s$ defined by the action $G\acts F$ and by the multiplication by $\tfrac 12$ is recaling of $F$.
+In particular, $H$ contains a nontrivial initial segment of every ray from the tip $0$ of $F$.
 
-WE NEED TO ADD MORE BUT LATTER.
+\parit{Proof.}
+Passing to $S\cup S^{-1}$, we may assume that $S$ is symmetric.
+Give each edge of $\Sigma$ constructed in \ref{lem:small-cone} length $\tfrac\pi3$.
+Since every cycle has length at least $2\cdot\pi$, the graph is $\CAT(1)$.
+Hence its Euclidean cone $F=\Cone\Sigma$ is $\CAT(0)$.
+The action of $G$ extends to $F$ by isometries.
+We identify each vertex with the corresponding unit vector.
+Part (b) follows from \ref{lem:small-cone}(b).
+Note also that the squared distance in $F$ between any two vertices belongs to $\{0,1,3,4\}$.
+
+The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}(d) is a shortest path of length $\tfrac{2\cdot\pi}3$.
+In the flat sector over this path, $0,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
+This proves (c).
+In particular, $\tfrac12\cdot(s\cdot p_i)$ is midpoint of $p_j$ and $p_k$
 \qeds
 
 
@@ -139,41 +167,5 @@ WE NEED TO ADD MORE BUT LATTER.
 }
 
 \end{document}
-
-
-
-
-
-that
-
-
-
-Now we produce a new cone $Z$
-
-
-We place a ball about its tip in a larger cone $\spc Z$ so that each letter $a$ acts on the ball by a composition $T_a$ of short maps of the form
-\[\tau_b(x)=2\cdot\langle xb\rangle.\]
-Here we take the midpoint of $x$ and $b$ and double it with respect to the tip of $\spc Z$.
-We can record each step by specifying distances.
-By adding the midpoints between the tip and all marked points we can pass from any realization to one in a tangent cone.
-
-Why a list?
-Even to tell whether two marked points coincide, we might have to solve the word problem.
-But we can list all tables with entries in $D\cup\{0\}$ that meet our requirements.
-
-Mark the center $E$ of the ball and finitely many points $P_i$ on its sphere.
-Write $T_{uv}=T_u\circ T_v$.
-We require $T_a(E)=E$ for each letter $a$ and $T_r(P_i)=P_i$ for each $r\in R$ and each $i$.
-Being short, $T_r$ fixes the convex hull of $E$ and all the $P_i$.
-But to erase $r$ in $urv$, we need $T_r$ to fix $T_v(x)$, which may lie outside this hull.
-
-Here is where we use the geometry of $\spc F$.
-Let $H_t$ be the convex hull of $E$ and the points a fraction $t$ of the way from $E$ to the $P_i$.
-By prescribing one rhombus for each $a$ and $i$ we will force $T_a(H_{t/2})\subset H_t$ for every letter $a$ and all $0<t\le 1$.
-
-If $w=1$ and the longest word in a proof of this equality has $n$ letters, then $T_w$ fixes $H_{2^{-n}}$.
-We need not know $n$.
-We simply require $E$ to be the midpoint of $P_1$ and $T_w(P_1)$.
-Then $T_w$ cannot fix any point of $EP_1$ other than $E$.
 
 
