@@ -52,8 +52,7 @@ The action must satisfy the following two conditions.
 
 These two properties will play a key role in the proof.
 The first property makes any vertex and its image under a nontrivial group element opposite in $F$.
-The second property implies that the convex hull of the tip and the unit points on the rays $p_1,\dots,p_n$ contains a nontrivial initial segment of every ray in their $G$-orbits.%
-\footnote{This part is closely related to the construction of a 3-point set with noncompact closed convex hull in a $\CAT(0)$ space, see \cite{goodwin2026,lytchak2026}.}
+The second property implies that the convex hull of the tip and the unit points on the rays $p_1,\dots,p_n$ contains a nontrivial initial segment of every ray in their $G$-orbits.
 
 Next, consider the 4-dimensional cone
 \[K=\set{(x,y,f)\in \RR\times\RR\times F}{0\le |f|\le y},\]
@@ -79,6 +78,59 @@ after passing to a tangent cone in an arbitrary realization.
 This part is technical but straightforward.
 
 We hope this helps the reader decide whether to read on.
+
+\section{Two cones}
+
+\paragraph{$\bm{\Sigma}$ and $\bm{F}$.}
+The idea of the construction comes from the examples of noncompact closed convex hulls due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
+
+\begin{thm}{Lemma}\label{lem:small-cone}
+Given a group $G$ with a finite set of generators $S$, there is a graph $\Sigma$ with a finite set of vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
+\begin{enumerate}[(a)]
+\item\label{lem:small-cone:6} Any cycle in $\Sigma$ has at least 6 edges.
+\item For any nontrivial element $g\in G$ and any vertex $p$
+any path from $p$ to $g\cdot p$ has ate least 3 edges.
+\item For any vertex $p$ in $\Sigma$ can be written as $g\cdot p_i$ for some $g\in G$.
+\item for each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices of this set.
+\end{enumerate}
+\end{thm}
+
+\parit{Proof.}
+Let $\Gamma$ be the incidence graph of the projective plane over the field with large prime number of elements, say bigger than $10\cdot|S|$.
+This graph is bipartite and has no quadrangles since two points determine a unique line.
+
+Choose an Euler circuit in $\Gamma$; it defiens an orentation on $\Gamma$.
+For each vertex $p$ and letter $a$,
+label two edges entering $p$ by $a$;
+the remaining edges label by~$1$.
+
+Dentote by $\Vert\Gamma$ the set of vertices of $\Gamma$.
+Construct a labeled orgraph $\Sigma$ with $\Vert\Sigma=G\times \Vert\Gamma$ using the following rule for any $a\in S$.
+\[j\xrightarrow{a}i
+\qquad\Leftrightarrow\qquad
+(g,j)\xrightarrow{a}(g\cdot a,i)
+\quad\text{for all}\quad g\in G.\]
+Note that $h\cdot(g,i)=(h\cdot g,i)$ defiens a left action on $\Sigma$.
+It remains to forget orientation and labeling.
+\qeds
+
+\begin{thm}{Proposition}\label{prop:small-cone}
+Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $F$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts F$ such that
+\begin{enumerate}[(a)]
+\item The convex hull of $\{p_1,\dots,p_n\}$ contains a short geodsic from the tip $0$ of $F$ in every direction.
+\item $0$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
+\end{enumerate}
+\end{thm}
+
+\parit{Proof.}
+Take $\Sigma$ from \ref{lem:small-cone} give each edge length $\tfrac\pi3$;
+note that $\Sigma$ is $\CAT(1)$ and
+pass to Euclidean cone $\spc F=\Cone\Sigma$ is $\CAT(0)$.
+
+WE NEED TO ADD MORE BUT LATTER.
+\qeds
+
+
 
 {\sloppy
 \def\emph{\textit}
@@ -124,76 +176,4 @@ We need not know $n$.
 We simply require $E$ to be the midpoint of $P_1$ and $T_w(P_1)$.
 Then $T_w$ cannot fix any point of $EP_1$ other than $E$.
 
-\paragraph{The small cone.}
-The idea of the construction comes from the examples of noncompact closed convex hulls due to \href{https://arxiv.org/abs/2609.06455}{Ariel Goodwin} and \href{https://arxiv.org/abs/2609.12189}{Alexander Lytchak}.
 
-\begin{thm}{Lemma}\label{lem:small-cone}
-Let $G$ be a group with a finite set of generators $S$.
-Then $G$ acts by isometries $L_g$ on a Euclidean $\CAT(0)$ cone $\spc F$ fixing its tip $0$.
-Moreover, one can choose a nonempty finite family of unit vectors $v_i\in\spc F$, $i\in I$, such that
-\begin{itemize}
-\item $|v_i-L_gv_i|=2$ for any $i$ and any $g\ne 1$,
-\item for each $a\in S^{\pm1}$ and $i\in I$ one can choose $j,k\in I$ so that
-\[|v_j-L_av_i|=|v_k-L_av_i|=1,\qquad |v_j-v_k|=\sqrt3.\]
-\end{itemize}
-All squared distances between the vectors $L_gv_i$ belong to $\{0,1,3,4\}$.
-One can find $I$ and the indices $j,k$ from the alphabet $S^{\pm1}$ alone.
-\end{thm}
-
-\parit{Proof.}
-Take the incidence graph $\Gamma$ of the projective plane over the field with $p$ elements, where $p$ is an odd prime, $p>4\cdot|S^{\pm1}|$.
-This graph is bipartite and has no quadrangles since two points determine a unique line.
-
-Orient the edges along an Euler circuit.
-Of the $\tfrac{p+1}2$ edges entering each vertex, label two by each letter and the rest by~1.
-
-Denote by $I$ the vertex set of $\Gamma$.
-Construct a graph $\spc Y$ on $G\times I$ using the following rule for lifting edges of $\Gamma$.
-\[j\xrightarrow{\ a\ }i
-\qquad\longmapsto\qquad
-(g,j)\xrightarrow{\ a\ }(ga,i)
-\quad\text{for all }g\in G.\]
-Since we multiply on the right, the left shifts $L_h(g,i)=(hg,i)$ act on $\spc Y$.
-
-Forget the orientations and give each edge length $\tfrac\pi3$.
-Since $\spc Y$ covers $\Gamma$, it has no cycles shorter than $2\cdot\pi$.
-Cut all distances at $\pi$, including distances between components.
-Any triangle of perimeter less than $2\cdot\pi$ lies in a tree.
-Thus $\spc Y$ is $\CAT(1)$ and $\spc F=\operatorname{Cone}\spc Y$ is $\CAT(0)$.
-
-Let $v_i$ be the unit vector in the direction $(1,i)$.
-The possible angles between the vectors $L_gv_i$ are $0$, $\tfrac\pi3$, $\tfrac{2\cdot\pi}3$, and $\pi$.
-Distinct lifts of $i$ are at least three edges apart.
-Indeed, a closed walk of one or two edges in $\Gamma$ must retrace an edge, and so must its lift.
-Thus $|v_i-L_gv_i|=2$ for $g\ne 1$.
-
-Let $j$ and $k$ be the initial vertices of the two edges labeled by $a$ ending at $i$.
-Their lifts ending at $(a,i)$ form a shortest path.
-In the flat sector over this path the points $0,v_j,L_av_i,v_k$ form a rhombus made of two unit equilateral triangles.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,thin,>=stealth, every node/.style={font=\small}]
-  \draw[->] (-1.55,.43) -- node[above] {$a$} (-.06,-.38);
-  \draw[->] ( 1.55,.43) -- node[above] {$a$} ( .06,-.38);
-  \fill (-1.55,.43) circle(1.25pt) node[above] {$(1,j)$};
-  \fill (1.55,.43) circle(1.25pt) node[above] {$(1,k)$};
-  \fill (0,-.41) circle(1.25pt) node[below] {$(a,i)$};
-  \begin{scope}[xshift=5cm]
-    \draw (0,.76) -- (-1.316,0) -- (0,-.76) -- (1.316,0) -- cycle (0,.76)--(0,-.76);
-    \draw[dashed] (-1.316,0) -- (1.316,0);
-    \fill (0,.76) circle(1.25pt) node[above] {$0$};
-    \fill (-1.316,0) circle(1.25pt) node[left] {$v_j$};
-    \fill (1.316,0) circle(1.25pt) node[right] {$v_k$};
-    \fill (0,-.76) circle(1.25pt) node[below] {$L_av_i$};
-    \fill (0,0) circle(1.1pt);
-  \end{scope}
-\end{tikzpicture}
-\end{center}
-\noindent
-Since its diagonals bisect each other, $\tfrac12\cdot L_av_i=\langle v_j\,v_k\rangle$.
-\qeds
-
-Set $H=\operatorname{Conv}(\{0\}\cup\{v_i:i\in I\})$.
-By the last equality,
-\[L_a(\tfrac12\cdot H)\subset H,\qquad\text{and hence}\qquad L_w(2^{-n}\cdot H)\subset H\]
-for any letter $a$ and any word $w$ of length $n$.
