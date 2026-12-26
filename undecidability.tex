@@ -38,7 +38,7 @@ Stop as soon as one answer is yes or all answers are no.
 It remains to construct $\spc Z$ and the lists $\mathfrak M_w$ and verify the required properties.
 The construction of $\spc Z$ proceeds in a few stages.
 
-We start with an isometric action of $G$ on an infinite $\CAT(1)$ graph $\Sigma$ and consider the Euclidean cone $F$ over $\Sigma$.
+We start with an isometric action of $G$ on an infinite $\CAT(1)$ graph $\Sigma$ and consider the Euclidean cone $\spc{F}$ over $\Sigma$.
 Every edge of $\Sigma$ has length $\tfrac\pi3$, so every cycle has at least 6 edges.
 The action must satisfy the following two conditions.
 \begin{enumerate}[(1)]
@@ -47,14 +47,14 @@ The action must satisfy the following two conditions.
 \end{enumerate}
 
 These two properties will play a key role in the proof.
-The first property makes any vertex and its image under a nontrivial group element opposite in $F$.
+The first property makes any vertex and its image under a nontrivial group element opposite in $\spc{F}$.
 The second property implies that the convex hull of the tip and the unit points on the rays $p_1,\dots,p_n$ contains a nontrivial initial segment of every ray in their $G$-orbits.
 
 Next, consider the 4-dimensional cone
-\[K=\set{(x,y,f)\in \RR\times\RR\times F}{0\le |f|\le y},\]
-where $|f|$ denotes the distance from $f\in F$ to the tip of $F$.
-Over each point $(x,1)$ in the half-plane we see a copy of the closed unit ball in $F$ centered at its tip.
-Denote this ball by $F_1$.
+\[K=\set{(x,y,f)\in \RR\times\RR\times \spc{F}}{0\le |f|\le y},\]
+where $|f|$ denotes the distance from $f\in \spc{F}$ to the tip of $\spc{F}$.
+Over each point $(x,1)$ in the half-plane we see a copy of the closed unit ball in $\spc{F}$ centered at its tip.
+Denote this ball by $\spc{F}_1$.
 
 The cone $\spc Z$ is glued from several copies of $K$.
 We glue pairs of copies along the inverse images of the sectors
@@ -63,11 +63,11 @@ $0\le y\le\pm c\cdot x$ in the half-plane, for a suitable constant $c>0$.
 Note that a shift along the $x$-axis in a copy of $K$ naturally extends to a short map of $\spc Z$
 (one can realize it by the gradient flow of a suitable Busemann function on $\spc Z$).
 
-By arranging the gluings appropriately, we can realize the action of each letter on one fixed copy of $F_1$ by a composition of such shifts.
+By arranging the gluings appropriately, we can realize the action of each letter on one fixed copy of $\spc{F}_1$ by a composition of such shifts.
 
 It remains to describe the list of metric spaces $\mathfrak{M}_w$.
 Each space in $\mathfrak M_w$ consists of a main part and a decoration.
-In our model, the main part lies in~$F_1$.
+In our model, the main part lies in~$\spc{F}_1$.
 The decoration records the intermediate steps of the shifts
 and allows us to recover the action of the letters on the marked points
 after passing to a tangent cone in an arbitrary realization.
@@ -130,21 +130,21 @@ For example, one cannot decise if a given finite graph (or even a tree) is embed
 A type of such problem will be used in encodding part of the proof.
 
 \begin{thm}{Proposition}\label{prop:small-cone}
-Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $F$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts F$ such that
+Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $\spc{F}$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts \spc{F}$ such that
 \begin{enumerate}[(a)]
 \item\label{prop:small-cone:H} For each $s\in S$ and each $i$, there are $j,k$ such that
 \[|p_j-s\cdot p_i|=|p_k-s\cdot p_i|=1,
 \quad\text{and}\quad
 |p_j-p_k|=\sqrt3.\]
-\item\label{prop:small-cone:opposite} The tip $0\in F$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
+\item\label{prop:small-cone:opposite} The tip $0\in \spc{F}$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
 \end{enumerate}
 \end{thm}
 
 If $H$ denotes the convex hull of $\{p_1,\dots,p_n\}$, then \ref{prop:small-cone:H} implies that
 \[\tfrac 12\cdot (s\cdot H)\subset H\]
 for any $s\in S$;
-here multiplication by $s$ defined by the action $G\acts F$ and by the multiplication by $\tfrac 12$ is recaling of $F$.
-In particular, $H$ contains a nontrivial initial segment of every ray from the tip $0$ of $F$.
+here multiplication by $s$ defined by the action $G\acts \spc{F}$ and by the multiplication by $\tfrac 12$ is recaling of $\spc{F}$.
+In particular, $H$ contains a nontrivial initial segment of every ray from the tip $0$ of $\spc{F}$.
 
 \parit{Proof.}
 We can assume that $S=S^{-1}$.
@@ -152,22 +152,72 @@ We can assume that $S=S^{-1}$.
 Suppose $\Sigma$ is provided by \ref{lem:small-cone}.
 Give each edge of $\Sigma$ length $\tfrac\pi3$.
 By \ref{lem:small-cone}\ref{lem:small-cone:6}, every cycle in $\Sigma$ has length at least $2\cdot\pi$.
-Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $F=\Cone\Sigma$ is $\CAT(0)$.
+Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $\spc{F}=\Cone\Sigma$ is $\CAT(0)$.
 
-The action of $G$ extends to $F$ by isometries.
+The action of $G$ extends to $\spc{F}$ by isometries.
 We identify each vertex with the corresponding unit vector.
 Part (b) follows from \ref{lem:small-cone}(b).
-Note that the squared distance in $F$ between any two vertices belongs to $\{0,1,3,4\}$.
+Note that the squared distance in $\spc{F}$ between any two vertices belongs to $\{0,1,3,4\}$.
 
 The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}\ref{lem:small-cone:path} is a shortest path of length $\tfrac{2\cdot\pi}3$ in $\Sigma$.
-In $F$ these points lie in the flat sector over this path, $0,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
+In $\spc{F}$ these points lie in the flat sector over this path, $0,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
 This proves \ref{prop:small-cone:H}.
 \qeds
 
-Let us denote by $F_1$ the unit ball centered at the tip of the cone $F$ provided by the proposition.
-We are goint to embed $F_1$ in another cone $\spc{Z}$ and realize the action $G\acts F_1$ by
+\paragraph{An intermediate problem.}
+Let $G\acts \spc{F}$ be the action on $\CAT(0)$ cone provided by the proposition;
+denote by $0$ the tip of $\spc{F}$.
 
+Suppose we allwed to choose a list of unit vectors in $\spc{F}$; repetitions are allowed and may impose two types of conditions
+\[
+p\xrightarrow{s}q,
+\qquad
+\langle p q\rangle=\langle x y\rangle,
+\]
+where $s\in S$ and $\langle p q\rangle$ denotes the midpoint of $p$ and $q$.
+In the second condition we also allow $x=y=0$.
+Thus we can the configuration in \ref{prop:small-cone}\ref{prop:small-cone:H} as well as pairs of opposite vectors.
+We assume that all arrows labeled by the same letter must extend to a single isometry
+between the convex subcones generated by their tails and heads respectively, and this isometry must fix the tip.
 
+Note that the word problem in $G$ can be encoded by such a diagram.
+Thus if if the word problem in $G$ is undecidable,
+then it is undecidable whether a given diagram of this type can be realized.
+
+Indeed, for each $s$ and $i$, prescribe
+\[
+p_i\xrightarrow{s}q_{s,i},
+\qquad
+\langle p_j,p_k\rangle=\langle 0 q_{s,i}\rangle,
+\]
+where $j$ and $k$ are as in \ref{prop:small-cone}\ref{prop:small-cone:H}.
+For each relation in $R$, draw a closed path spelling this relation
+at each $p_i$.
+Finally, draw a path spelling the given word $w$ starting at $p_1$
+and require its ends to be opposite.
+Here we read words from right to left.
+If $w\ne1$, the constructed action $G\acts \spc{F}$ gives a realization
+of this diagram using only vertices of $\Sigma$.
+
+Conversely, in any realization, the midpoint conditions imply that
+each letter maps the convex subcone generated by $p_1,\dots,p_n$
+into itself.
+Each relation fixes its generators and hence the entire subcone.
+Thus we get an action of $G$ on this subcone.
+In particular, $w\ne1$.
+
+It remains to encode the arrows in purely metric terms.
+The encoding has to satisfy two requirements.
+\begin{itemize}
+\item \emph{Realizability.}
+Our realization in $\spc{F}$ must admit the required metric decoration.
+For this purpose we construct a larger cone $\spc Z$.
+\item \emph{Rigidity.}
+From any realization of the resulting distance constraints
+in a geodesic $\CAT(0)$ space we must recover a realization
+of the original diagram in a tangent cone.
+Here we use rigidity of flat rectangles.
+\end{itemize}
 
 {\sloppy
 \def\emph{\textit}
