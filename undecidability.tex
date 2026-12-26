@@ -221,6 +221,43 @@ of the original diagram in a tangent cone.
 Here we use rigidity of flat rectangles.
 \end{itemize}
 
+\section{Metric encoding}
+
+We will use a finite list of labels and prescribe distances
+between some pairs of labels.
+Different labels may represent the same point.
+
+First, replace each condition
+$\langle pq\rangle=\langle ox\rangle$
+with $x\ne o$ by
+\[|p-x|=|q-x|=1,
+\qquad
+|p-q|=\sqrt3.\]
+If $x=o$, prescribe $|p-q|=2$ instead.
+
+\paragraph{Points and distances.}
+By prescribing a rectangle $ABCD$ of size $a\times b$
+we mean prescribing all six distances between its vertices
+so that they agree with those in a Euclidean rectangle
+with sides $AB$ and $BC$ of lengths $a$ and $b$ respectively.
+
+Set $a=\sqrt3$.
+The choice of this constant will be explained later.
+
+Introduce two labels $A$ and $B$ and prescribe
+\[|o-A|=|o-B|=a,\qquad |A-B|=2\cdot a.\]
+
+For each unit vector $p$ in the diagram,
+introduce two labels $p_A$ and $p_B$
+and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
+
+Think of $p$ as the midpoint of $p_A$ and $p_B$.
+In particular, $p$ itself does not appear on our list of labels.
+
+To encode a distance $|p-q|=d$,
+prescribe a rectangle $p_Ap_Bq_Bq_A$
+of size $2\cdot a\times d$.
+
 {\sloppy
 \def\emph{\textit}
 \printbibliography[heading=bibintoc]
