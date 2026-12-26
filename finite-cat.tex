@@ -1,0 +1,83 @@
+ 
+\documentclass[a4paper,10pt]{article}
+\usepackage{hyperref}
+\usepackage{paper-en}
+
+\def\thetitle{Finite subsets of CAT(0) spaces}
+\def\theauthors{Nina Lebedeva and Anton Petrunin}
+
+\hypersetup{colorlinks=true,
+citecolor=black,
+linkcolor=black,
+anchorcolor=black,
+filecolor=black,
+menucolor=black,
+urlcolor=black,
+pdftitle={\thetitle},
+pdfauthor={\theauthors}}
+
+\def\ge{\geqslant}
+\def\le{\leqslant}
+
+\begin{document}
+
+\title{\thetitle}
+\author{\theauthors}
+\date{}
+\maketitle
+
+\begin{abstract}
+We discuss algorithmic aspects of the following question:
+Is there anisometric embedding of a given finite metric into ageodesic $\CAT(0)$ space?
+\end{abstract}
+
+\section{Introduction}
+
+The next question is inspired by a remark of Michael Gromov \cite[§~15(b)]{gromov2001}:
+
+\begin{thm}{Question}
+Is there an algorithm that decides whether a given finite metric space admits an isometric embedding into a geodesic $\CAT(0)$ space?
+\end{thm}
+
+Since we cannot feed a real number to an algorithm, this question is not well posed.
+However, the answer is negative even if all squared distances are taken from a fixed finite set $D$ of rational numbers, and in this case the question makes perfect sense; this follows from the undecidability theorem (\ref{thm:undecidability}).
+
+On the other hand our semidecidability theorem (\ref{thm:semidecidability}) provides a sequence of inequalities characterizing finite subsets of geodesic $\CAT(0)$ spaces.
+The construction is given by explicit algebraic procedure that starts from the midpoint inequality.
+All the inequalities linear in squared distances with rational coefficients.
+For finite metric spaces with rational squared distances, each sequence gives a readily implementable semi-decision procedure for nonembeddability in the corresponding class.
+
+In the final section we discuss related questions and answers, including analogous question for $\CBB(0)$ spaces.
+
+\section{The meat}
+
+\begin{thm}{Undecidability theorem}\label{thm:undecidability}
+%There is a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ such that no algorithm can distinguish the following two cases for a given finite metric space $\spc M$, assuming that one of them holds.
+%\begin{enumerate}[(a)]
+%\item $\spc M$ admits an isometric embedding into $\spc Z$.
+%\item $\spc M$ admits no isometric embedding into any geodesic $\CAT(0)$ space.
+%\end{enumerate}
+%This holds even if all squared distances in $\spc M$ belong to
+%\[\{0,1,3,4,12,13,15,16\}.\]
+\end{thm}
+
+\begin{thm}{Semidecidability theorem}\label{thm:semidecidability}
+%A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
+%obtained from \ref{eq:basic-cat}.
+\end{thm}
+
+\section{Remarks}
+
+\paragraph{Acknowledgments.}
+The first author thanks Saint Petersburg State University for supporting this research (Pure ID 161726127, application ID 159547043).
+The second author thanks OpenAI for free access to its models under the ChatGPT for Academic Researchers program.
+We used AI (GPT-6.3 Astra) at all stages of this work.
+
+
+{\sloppy
+\def\emph{\textit}
+\printbibliography[heading=bibintoc]
+\fussy
+}
+
+\end{document}
