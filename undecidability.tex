@@ -13,18 +13,15 @@ Is there an algorithm that decides whether a given finite metric space
 admits an isometric embedding into a geodesic $\CAT(0)$ space?
 \end{thm}
 
-Strictly speaking, the question is not well posed.
-Indeed, how do we feed a real number to an algorithm?
-However, the answer is negative even if all squared distances are taken from a fixed finite set $D$ of rational numbers.
-In this case the question makes perfect sense.
+Since we cannot feed a real number to an algorithm,
+this question is not well posed.
+However, the answer is negative even if all squared distances are taken from a fixed finite set $D$ of rational numbers, and in this case the question makes perfect sense.
 
 In fact, we will construct a 4-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ such that the problem remains undecidable even if we are told that the given space either embeds isometrically into $\spc Z$ or does not embed isometrically into any geodesic $\CAT(0)$ space.
 
 \paragraph{Plan of the proof.}
-Choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem.
-Such a presentation exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
-We assume that $S$ is symmetric, so that together with each $s$ it contains its formal inverse $s^{-1}$.
-We also include $s\cdot s^{-1}$ in $R$ for each $s\in S$.
+Choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem; it exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
+We assume that $S=S^{-1}$, so we have to include $s\cdot s^{-1}$ in $R$ for each $s\in S$.
 The elements of $S$ will be called \emph{letters}.
 A \emph{word} is a finite string of letters.
 
@@ -45,9 +42,8 @@ We start with an isometric action of $G$ on an infinite $\CAT(1)$ graph $\Sigma$
 Every edge of $\Sigma$ has length $\tfrac\pi3$, so every cycle has at least 6 edges.
 The action must satisfy the following two conditions.
 \begin{enumerate}[(1)]
-\item For any vertex $p$ and any nontrivial element $g\in G$, we have
-\[|p-g\cdot p|\ge\pi.\]
-\item There is a finite set of vertices $p_1,\dots,p_n$ such that for each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices of this set.
+\item $|p-g\cdot p|\ge\pi$ for any vertex $p$ and any nontrivial element $g\in G$, and
+\item there is a finite set of vertices $p_1,\dots,p_n$ such that for each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices of this set.
 \end{enumerate}
 
 These two properties will play a key role in the proof.
@@ -79,9 +75,11 @@ This part is technical but straightforward.
 
 We hope this helps the reader decide whether to read on.
 
-\section{Two cones}
 
-\paragraph{$\bm{\Sigma}$ and $\bm{F}$.}
+
+
+\section{Small cone}
+
 The idea of the construction comes from the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
 
 \begin{thm}{Lemma}\label{lem:small-cone}
@@ -127,12 +125,18 @@ If they start at $j$ and $k$, their lifts ending at $(s,i)$ start at $p_j$ and $
 In particular, $j$ and $k$ can be found from the labeled graph $\Gamma$ alone.
 \qeds
 
+If the word problem in $G$ is unsolvable, then the graph $\Sigma$ provided by lemma gives a large sourse of undecidable problems.
+For example, one cannot decise if a given finite graph (or even a tree) is embeddable in $\Sigma$.
+A type of such problem will be used in encodding part of the proof.
+
 \begin{thm}{Proposition}\label{prop:small-cone}
 Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $F$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts F$ such that
 \begin{enumerate}[(a)]
 \item\label{prop:small-cone:H} For each $s\in S$ and each $i$, there are $j,k$ such that
-\[|p_j-s\cdot p_i|=|p_k-s\cdot p_i|=1,\qquad |p_j-p_k|=\sqrt3.\]
-\item\label{prop:small-cone:opposite} $0$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
+\[|p_j-s\cdot p_i|=|p_k-s\cdot p_i|=1,
+\quad\text{and}\quad
+|p_j-p_k|=\sqrt3.\]
+\item\label{prop:small-cone:opposite} The tip $0\in F$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
 \end{enumerate}
 \end{thm}
 
@@ -143,20 +147,25 @@ here multiplication by $s$ defined by the action $G\acts F$ and by the multiplic
 In particular, $H$ contains a nontrivial initial segment of every ray from the tip $0$ of $F$.
 
 \parit{Proof.}
-Passing to $S\cup S^{-1}$, we may assume that $S$ is symmetric.
-Give each edge of $\Sigma$ constructed in \ref{lem:small-cone} length $\tfrac\pi3$.
-Since every cycle has length at least $2\cdot\pi$, the graph is $\CAT(1)$.
-Hence its Euclidean cone $F=\Cone\Sigma$ is $\CAT(0)$.
+We can assume that $S=S^{-1}$.
+
+Suppose $\Sigma$ is provided by \ref{lem:small-cone}.
+Give each edge of $\Sigma$ length $\tfrac\pi3$.
+By \ref{lem:small-cone}\ref{lem:small-cone:6}, every cycle in $\Sigma$ has length at least $2\cdot\pi$.
+Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $F=\Cone\Sigma$ is $\CAT(0)$.
+
 The action of $G$ extends to $F$ by isometries.
 We identify each vertex with the corresponding unit vector.
 Part (b) follows from \ref{lem:small-cone}(b).
-Note also that the squared distance in $F$ between any two vertices belongs to $\{0,1,3,4\}$.
+Note that the squared distance in $F$ between any two vertices belongs to $\{0,1,3,4\}$.
 
-The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}(d) is a shortest path of length $\tfrac{2\cdot\pi}3$.
-In the flat sector over this path, $0,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
-This proves (c).
-In particular, $\tfrac12\cdot(s\cdot p_i)$ is midpoint of $p_j$ and $p_k$
+The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}\ref{lem:small-cone:path} is a shortest path of length $\tfrac{2\cdot\pi}3$ in $\Sigma$.
+In $F$ these points lie in the flat sector over this path, $0,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
+This proves \ref{prop:small-cone:H}.
 \qeds
+
+Let us denote by $F_1$ the unit ball centered at the tip of the cone $F$ provided by the proposition.
+We are goint to embed $F_1$ in another cone $\spc{Z}$ and realize the action $G\acts F_1$ by
 
 
 
