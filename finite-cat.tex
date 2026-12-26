@@ -47,6 +47,18 @@ The construction is given by explicit algebraic procedure that starts from the m
 All the inequalities linear in squared distances with rational coefficients.
 For finite metric spaces with rational squared distances, each sequence gives a readily implementable semi-decision procedure for nonembeddability in the corresponding class.
 
+In particular, nonembeddability is semidecidable, whereas embeddability is not.
+Let us point out one consequence of these two theorems.
+The inequalities in our sequence are obtained by elementary algebraic manipulations starting from the midpoint inequality.
+In particular, any initial segment of the sequence can be constructed algorithmically.
+Suppose we restrict ourselves to $n$-point metric spaces with squared distances in $D$.
+Since there are only finitely many such spaces up to isometry, it suffices to check the first $N(n)$ inequalities in the corresponding sequence.
+However, by the undecidability theorem, $N(n)$ cannot be bounded above by any computable function of $n$.
+Furthermore, by the undecidability theorem, the same holds for any other sequence of inequalities
+giving such a characterization,
+provided that the inequalities can be generated
+and checked algorithmically.
+
 In the final section we discuss related questions and answers, including analogous question for $\CBB(0)$ spaces.
 
 \section{The meat}
@@ -67,6 +79,28 @@ In the final section we discuss related questions and answers, including analogo
 \end{thm}
 
 \section{Remarks}
+
+After minor changes, the proof of semidecidability theorem can be repeated for $\CBB(0)$ case.
+One has to redefine basic inequalities as
+\[0\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
+\le 4\cdot|\langle vw\rangle-x|^2.
+\eqlbl{eq:cbb-inq}\]
+In the definition of $K_0$, we assume that
+\[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
+(this inequality is used instead of $[v,w]\le M$).
+And instead of completion $\bar F_\infty$ we have to pass to its ultrcompletion $F_\infty^\omega$.
+
+Characterization of 4-point sets in $\CAT(0)$ and $\CBB(0)$ spaces was essentially known to Abraham Wald \cite[§ 7]{wald1935}.
+For 5-point sets it was given by  Tetsu Toyoda \cite{toyoda2020,lebedeva-petrunin2021} and the authors \cite{lebedeva-petrunin-2024}, respectively.
+For 6-point sets so far have only conjectures; for $\CAT(0)$ spaces, we suspect that the octahedron comparison gives an if-and-only-if condition; the only-if part was proved by Jihun Kim \cite{kim2026}.
+For $\CBB(0)$ space a candidate for an if-and-only-if condition described by the authors in \cite{lebedeva-petrunin-2024}.
+
+Here is one conjecture that was prompted by this paper and the result of Ariel Goodwin \cite{goodwin2026,lytchak2026}.
+
+\begin{thm}{Conjecture}
+Any finite subset of a geodesic $\CAT(0)$ space admits an isometric embedding into a compact geodesic $\CAT(0)$ space.
+\end{thm}
+
 
 \paragraph{Acknowledgments.}
 The first author thanks Saint Petersburg State University for supporting this research (Pure ID 161726127, application ID 159547043).
