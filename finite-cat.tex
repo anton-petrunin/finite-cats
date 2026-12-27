@@ -40,49 +40,49 @@ Is there an algorithm that decides whether a given finite metric space admits an
 \end{thm}
 
 Since we cannot feed a real number to an algorithm, this question is not well posed.
-The following theorem gives a negative to a more restrictive question, whihc makes perfect sense.
+The following theorem gives a negative answer to a more restrictive question, which makes perfect sense.
 
 \begin{thm}{Undecidability theorem}\label{thm:undecidability}
-There is no algorithm that decides whether a given finite metric space with all squared distances in if a fixed set $D$ of rational numbers
+For some fixed finite set $D$ of rational numbers, there is no algorithm that decides whether a given finite metric space with all squared distances in if a fixed set $D$ of rational numbers
 admits an isometric embedding into a geodesic $\CAT(0)$ space.
 
-Moreover, we can assume that $D=\{0,1,3,4,12,13,15,16\}$
+In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$
 \end{thm}
 
 Our second result is the semidecidability theorem \ref{thm:semidecidability}.
-Its formal statement requires some preparation, but let describe its main features.
+Its formal statement requires some preparation, but let us describe its main features.
 
 This theorem describes a sequence of inequalities characterizing finite subsets of geodesic $\CAT(0)$ spaces.
 The inequalities are linear in squared distances and have rational coefficients.
 An observation of Alexandr Andoni, Assaf Naor, and Ofer Neiman \cite{ANN} extends this characterization to arbitrary metric spaces and allows for a prescribed distortion (see Corollary~\ref{thm:bilip}).
 
-The sequence starts from the midpoint inequality, and it is generated algorithmically.
+The sequence is generated algorithmically from the midpoint inequality.
 For finite metric spaces with rational squared distances, we can check the inequalities one at a time and stop as soon as one of them fails.
 Thus nonembeddability is semidecidable, whereas embeddability is not.
 
 Note that for $n$-point metric spaces with squared distances in $D$, a finite initial segment of our sequence of inequalities suffices,
-and by \ref {thm:undecidability} its length has no computable upper bound in terms of~$n$.
+and by \ref {thm:undecidability} the length of the shortest such segment has no computable upper bound in terms of~$n$.
 
 \medskip
 
-Section \ref{sec:Midpoint comparison} introduces formal inequalities requred for the formulation of the semidecidability theorem, and in Section \ref{sec:Semidecidability} we prove this theorem.
+Section \ref{sec:Midpoint comparison} introduces the formal inequalities needed to state the semidecidability theorem, and in Section \ref{sec:Semidecidability} we prove this theorem.
 
 \medskip
 
-The undecidability theorem can be read independetly.
-Let us describe the plan of its proof.
+The proof of the undecidability theorem can be read independently.
+Let us describe its plan.
 
 We choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem; it exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
 We assume that $S=S^{-1}$.
 The elements of $S$ will be called \emph{letters}.
 A \emph{word} is a finite string of letters.
 
-Given a word $w$, we will effectively construct a finite list $\mathfrak{M}_w$ of finite metric spaces with squared distances in a finite set $D$ such that
+Given a word $w$, we will effectively construct a finite list $\mathfrak{M}_w$ of finite metric spaces with squared distances in the set $D$ above such that
 \begin{itemize}
 \item\label{intro:CAT} If $w=1$ in $G$, then no member of $\mathfrak{M}_w$ embeds isometrically into a geodesic $\CAT(0)$ space.
-\item\label{intro:Z} If $w\ne 1$ in $G$, then at least one member of $\mathfrak{M}_w$ embeds isometrically into~$\spc Z$, which is a fixed in advance geodesic $\CAT(0)$ space.
+\item\label{intro:Z} If $w\ne 1$ in $G$, then at least one member of $\mathfrak{M}_w$ embeds isometrically into a fixed geodesic $\CAT(0)$ space $\spc Z$ independent of $w$.
 \end{itemize}
-This will be done in Section \ref{sec:Metric encoding}.
+
 
 Notice that an algorithm solving the embedding problem would solve the word problem in $G$.
 Indeed, run it on all members of the list in parallel.
@@ -100,7 +100,7 @@ If $w=1$, it cannot be drawn in any $\CAT(0)$ cone.
 In Section~\ref{sec:Metric encoding} we encode diagrams by prescribing distances between certain pairs of points.
 The following two sections prove the needed properties.
 
-In section \ref{sec:Final step} we formulate a stronger version of the undecidability theorem and prove it.
+In Section \ref{sec:Final step} we formulate a stronger version of the undecidability theorem and prove it.
 
 \medskip
 
@@ -137,7 +137,7 @@ Given terms $x$, $v$, and $w$, we can always write two \emph{basic inequalities}
 \[0\le 4\cdot [\langle vw\rangle,x]\le 2\cdot[x,v]+2\cdot[x,w]-[v,w],
 \eqlbl{eq:basic-cat}\]
 which encode \ref{eq:cat-inq}.
-We can add them, multiply by positive rationals, apply the identities $[v,w]=[w,v]$ and $[v,v]\z=0$, and do the usual cancellations and carry-overs.
+We can add them, multiply by positive rationals, apply the identities $[v,w]=[w,v]$ and $[v,v]\z=0$, cancel common terms, and move terms from one side to the other.
 We call any inequality obtained this way a \emph{formal inequality}.
 
 This way we might get a \emph{midpoint-free} formal inequality;
@@ -162,9 +162,9 @@ A \emph{table} (or \emph{$F_1$-table}) is a function $T\colon F_1\times F_1\to \
 We say that $T$ is a $\CAT(0)$ table if one can label some points of a geodesic $\CAT(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$; different labels may correspond to the same point.
 
 \begin{thm}{Semidecidability theorem}\label{thm:semidecidability}
-A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
-obtained from \ref{eq:basic-cat}.
+A table is $\CAT(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:basic-cat}.
 \end{thm}
+
 
 The entries of the table are a priori arbitrary real numbers, subject only to symmetry and zero diagonal.
 In particular, we do not assume the triangle inequality for the corresponding distances.
@@ -184,18 +184,18 @@ For $L=1$ it gives an extension of the theorem to arbitrary metric spaces.
 
 
 \paragraph{Proof of \ref{thm:semidecidability}.}
-The only-if part follows since any formal inequality corresponds to a valid inequality in every geodesic $\CAT(0)$ space;
-in particular, it holds for midpoint-free inequalities.
+The only-if part follows since any formal inequality corresponds to a valid inequality in every geodesic $\CAT(0)$ space.
 
-Suppose now that an $F_1$-table $T$ meets all midpoint-free formal inequalities.
+
+Suppose now that an $F_1$-table $T$ satisfies all midpoint-free formal inequalities.
 Substituting $x=v$ in \ref{eq:basic-cat} gives $0\le 4\cdot[\langle vw\rangle,v]\le [v,w]$.
 In particular, $T(v,w)\ge 0$ for any $v,w\in F_1$.
 
 \parit{Assignment.}
-We will assign a real value to expressions $[v,w]$ for every two terms $v,w\in F_\infty$ such that
-the assignment meets all formal inequalities,
-$[v,w]\z=T(v,w)$ for any $v,w\in F_1$,
+We will assign a real value to each symbol $[v,w]$ with $v,w\in F_\infty$ so that
+the assignment satisfies all formal inequalities, $[v,w]\z=T(v,w)$ for any $v,w\in F_1$,
 and $[v,v]=0$ and $[v,w]=[w,v]$ for any $v,w\in F_\infty$.
+
 
 Let $M$ be the largest entry of $T$.
 Let $K_0$ be the space of all symmetric assignments with values in $[0,M]$ and zero diagonal that extend $T$.
@@ -226,12 +226,12 @@ Let us show that this defines a semimetric on $F_\infty$.
 
 By construction, \ref{eq:cat-inq} holds for any $x$, $v$, and $w$ in $F_\infty$.
 Substituting $v$, $w$, and $\langle vw\rangle$ for $x$, we get
-\[|v-\langle vw\rangle|=|w-\langle vw\rangle|=\tfrac12\cdot|v-w|;\]
+\[|v-\langle vw\rangle|=|w-\langle vw\rangle|=\tfrac12\cdot|v-w|.\]
 
 Choose two terms $v$ and $w$;
 define
 \[\gamma(0)=v,\quad \gamma(1)=w,\quad\text{and}\quad\gamma(\tfrac k{2^n})=\langle \gamma(\tfrac {k-1}{2^n})\,\gamma(\tfrac {k+1}{2^n})\rangle\]
-assuming that $\tfrac k{2^n}\in [0,1]$, where $n$ is integer and $k$ is odd.
+assuming that $\tfrac k{2^n}\in [0,1]$, where $n$ is a positive integer and $k$ is odd.
 This defines $\gamma(t)$ for any dyadic rational $t\in [0,1]$;
 repeatedly applying \ref{eq:cat-inq}, we also get
 \[|x-\gamma(t)|^2\le (1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2.\]
@@ -262,7 +262,6 @@ so $\bar F_\infty$ is $\CAT(0)$.
 %\qeds
 
 
-
 \section{Small cone}\label{sec:Small cone}
 
 \begin{thm}{Lemma}\label{lem:small-cone}
@@ -276,8 +275,9 @@ Given a group $G$ with a finite set of generators $S$, there is a connected grap
 \end{thm}
 
 \paragraph{Proof.}
-Let $\Gamma$ be the incidence graph of the projective plane over a field of odd prime order $q>10\cdot|S|$.
+Let $\Gamma$ be the incidence graph of the projective plane over a field of odd prime order $10\cdot|S|$.
 This graph is bipartite and has no quadrangles since two points determine a unique line.
+Each vertex has large even degree (larger than $10\cdot|S|$).
 
 Orient the edges of $\Gamma$ along an Euler circuit.
 Reserve the edges by which the circuit first reaches each new vertex; they form a spanning tree.
@@ -324,7 +324,7 @@ Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone
 \paragraph{Proof.}
 We can assume that $S=S^{-1}$.
 
-Suppose $\Sigma$ is provided by \ref{lem:small-cone}.
+Let $\Sigma$ be the graph constructed in \ref{lem:small-cone}.
 Give each edge of $\Sigma$ length $\tfrac\pi3$.
 By \ref{lem:small-cone}\ref{lem:small-cone:6}, every cycle in $\Sigma$ has length at least $2\cdot\pi$.
 Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $\spc{F}=\Cone\Sigma$ is $\CAT(0)$.
@@ -375,16 +375,16 @@ p_i\xrightarrow{s}q_{s,i},
 \langle p_jp_k\rangle=\langle o q_{s,i}\rangle,
 \]
 where $j$ and $k$ are as in \ref{prop:small-cone}\ref{prop:small-cone:H}.
-For each relation in $R$, draw a closed path spelling this relation at each $p_i$.
-Finally, draw a path spelling the given word $w$ starting at $p_1$ and require its ends to be opposite.
+For each relation in $R$, add a closed path spelling this relation at each $p_i$.
+Finally, add a path spelling the given word $w$ starting at $p_1$ and require its ends to be opposite.
 Here we read words from right to left.
 Use fresh labels for all intermediate points and for the endpoint of the word path if $w$ is nonempty.
 
-Suppose $\spc F$ is provided by \ref{prop:small-cone}.
+Let $\spc F=\Cone\Sigma$ be the cone constructed in the proof of \ref{prop:small-cone}.
 A drawing of a diagram in $\spc F$  will be called \emph{standard} if all its vectors are vertices of $\Sigma$ and $q=s\cdot p$ for each arrow $p\xrightarrow{s}q$.
 
 If $w\ne1$ in $G$, the constructed action of $G$ on $\spc F$ gives a standard drawing of our diagram.
-Indeed, all the relator paths close up, and the word path joins $p_1$ to its opposite $w\cdot p_1$.
+Indeed, all the relator paths close up, and the word path joins $p_1$ to $w\cdot p_1$, which is opposite to $p_1$.
 
 Conversely, let $P$ be the convex subcone generated by $p_1,\dots,p_n$ in any drawing.
 Each $q_{s,i}$ lies in $P$ since $\tfrac12\cdot q_{s,i}=\langle p_jp_k\rangle$.
@@ -428,7 +428,7 @@ The choice of this constant will be explained later.
 Introduce two labels $A$ and $B$ and prescribe
 \[|o-A|=|o-B|=a,\qquad |A-B|=2\cdot a.\]
 
-For each unit vector $p$ in the diagram, introduce two labels $p_A$ and $p_B$ and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
+For each unit label $p$ in the diagram, introduce two labels $p_A$ and $p_B$ and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
 
 Think of $p$ as the midpoint of $p_A$ and $p_B$.
 In particular, $p$ itself does not appear on our list of labels.
@@ -463,18 +463,16 @@ This completes the description of the metric encoding.
 \section{Rigidity}
 
 \begin{thm}{Rigidity lemma}\label{lem:rigidity}
-Suppose that a metric encoding of a diagram admits a realization in a geodesic $\CAT(0)$ space $\spc X$.
+Suppose that the metric encoding of a diagram admits a realization in a geodesic $\CAT(0)$ space $\spc X$.
 Then the original diagram admits a drawing in the tangent cone $\spc V=\mathrm{T}_o\spc X$.
 Moreover, this drawing is given by $p\mapsto\log_o\langle p_Ap_B\rangle$.
 \end{thm}
-
-
 
 \paragraph{Proof.}
 Recall that if four points in a geodesic $\CAT(0)$ space have the same mutual distances as the vertices of a Euclidean parallelogram, then their convex hull is isometric to this parallelogram.
 
 Set $p=\langle p_Ap_B\rangle$ for each $p$ in the diagram.
-By construction, $|o-p|=1$ and all the prescribed distances between these points are as required.
+By construction, $|o-p|=1$ and these points satisfy all the prescribed distance constraints.
 In particular, each midpoint condition $\langle pq\rangle=\langle ox\rangle$ is satisfied since $o,p,x,q$ form a flat rhombus.
 The conditions $\langle pq\rangle=o$ are satisfied as well.
 
@@ -547,7 +545,7 @@ This leads us to consider the following two convex subcones in each block
 \[K_\pm=\set{(t,f)\in\RR\times\spc F}{\pm t\ge a\cdot|f|}.\]
 Here $|f|$ is the distance from $f$ to the tip of $\spc F$.
 
-It will be convenient to have a block for each pair of points $A,B,C_s$, $s\in S$.
+It will be convenient to have a block for each pair of distinct points among $A$, $B$, and the $C_s$, $s\in S$.
 This way any two labeled points will lie in a common block, which will simplify the calculation of distances.
 
 Consider the complete graph $\Delta$ with vertices $A,B$ and $C_s$ for all $s\in S$.
@@ -578,7 +576,7 @@ we get the required rectangles $AC_szp_A$ and $C_sBq_Bz$ in the corresponding bl
 
 It remains to observe that any two labeled points
 lie in a common block.
-Indeed, each label other than $o$ lies in the subcone of a vertex of $\Delta$, and any two distinct vertices are joined by an edge.
+Indeed, each labeled point other than $o$ lies in the subcone of a vertex of $\Delta$, and any two distinct vertices are joined by an edge.
 In this block, their first coordinates belong to $\{-a,0,a\}$
 and their second coordinates are either the tip of $\spc F$
 or vertices of $\Sigma$.
@@ -658,7 +656,6 @@ Indeed, run the algorithm on all members of the list in parallel.
 Stop as soon as one answer is yes or all answers are no.
 \qeds
 
-
 \paragraph{Proof of \ref{thm:undecidability+}.}
 Given a word $w$, construct the corresponding diagram
 and its metric encoding.
@@ -679,34 +676,66 @@ admits an isometric embedding into $\spc Z$.
 \section{Remarks}
 
 \parbf{About nonnegative curvature.}
-After minor changes, the proof of semidecidability theorem can be repeated for $\CBB(0)$ case.
+The proof of the semidecidability theorem applies to $\CBB(0)$ spaces.
+Let us list the required changes.
 
-One has to redefine basic inequalities as
+One has to redefine the basic inequalities as
+\[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w]
+\le 4\cdot[\langle vw\rangle,x],
+\eqlbl{eq:cbb-inq}\]
+which encode
 \[0\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
 \le 4\cdot|\langle vw\rangle-x|^2.
-\eqlbl{eq:cbb-inq}\]
+\eqlbl{eq:cbb-inq-old}\]
+
+As before, taking $x=w$, we get $0\le [v,w]$ and define $|v-w|\df\sqrt{[v,w]}$.
+
 In the definition of $K_0$, we assume that
-\[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
+$[v,w]\le M\cdot 10^{\deg v+\deg w}$
 (this inequality is used instead of $[v,w]\le M$).
 
-The point $\gamma(t)$ for dyadic $t\in [0,1]$ can be constructed the same way;
-As before, we have $|v-\gamma(t)|=t\cdot|v-w|$ and $|w-\gamma(t)|=(1-t)\cdot|v-w|$.
+For dyadic $t\in[0,1]$, define $\gamma(t)$ as before.
+Repeatedly applying \ref{eq:cbb-inq}, we get
+\[(1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2\le |x-\gamma(t)|^2.\]
+Applying this inequality for $x=v$ and $x=w$, we get $|v-\gamma(t)|=t\cdot|v-w|$ and $|w-\gamma(t)|=(1-t)\cdot|v-w|$.
 Therefore, by \ref{eq:cbb-inq},
 \[|x-\gamma(t)|^2\le 2\cdot |x-v|^2+2\cdot t^2\cdot|v-w|^2.\]
-Further, repeatedly applying \ref{eq:cbb-inq}, we get
-\[(1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2\le |x-\gamma(t)|^2.\]
-The last two inequalities imply
+These inequalities imply
 \[t\cdot|x-w|^2
 \le
 (1+t)\cdot |x-v|^2+t\cdot(1+t)|v-w|^2,\]
-for any dyadic $t\in [0,1]$, and it implies the triangle inequality.
+for any dyadic $t\in [0,1]$, and the triangle inequality
+$|x-w|\le |x-v|+|v-w|$ follows.
 
 Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$, and we have the following.
+We obtain a geodesic space with a choice of midpoint $\langle vw\rangle$ for each pair of points $v,w \in F_\infty^\omega$
+such that \ref{eq:cbb-inq-old} holds for any point $x\in F_\infty^\omega$.
+
+This is sufficient to conclude that $F_\infty^\omega$, but we did not find this statement in the literature and decide to leave it as an exercise.
+As a hint, prove first that uniqueness of midpoint for G-dleta dencce set of pairs $(v,w)\in F_\infty^\omega\times F_\infty^\omega$; this is an analog of Conrard Plaut's  theorem  \cite[8.11]{AKP}
+
+%Repeating the standard proof \cite[8.14]{AKP} for this choice of geodesic implies that $F_\infty^\omega$ is $\CBB(0)$.
+%??? \cite[10.21]{AKP}
+
+%By successive bisection, for each pair of points we can choose a geodesic satisfying point-on-side comparison for all third points.
+%In what follows we use only these geodesics.
+
+%Given $p,x,y,z$ and a small $t>0$, choose $q$ on a geodesic $[pz]$ so that $|p-q|\z=t\cdot|q-z|$.
+%Let $u$ and $v$ be the points at parameter $2\cdot t$ on $[qx]$ and $[qy]$, respectively.
+
+%Applying point-on-side comparison first to $[pz]$ and then to $[qx]$, we get
+%\[|p-u|^2\le t^2\cdot (6\cdot|q-x|^2+3\cdot|q-z|^2-2\cdot|x-z|^2),\]
+%and similarly for $v$.
+%Since
+%\[4\cdot t^2\cdot|x-y|^2\le |u-v|^2 \le 2\cdot|p-u|^2+2\cdot|p-v|^2,\]
+%dividing by $t^2$ and passing to the limit as $t\to0$, we get precisely the inequality in \cite[8.20]{AKP}.
+%Thus $F_\infty^\omega$ is $\CBB(0)$.
+
 
 \begin{thm}{Semidecidability theorem}\label{thm:semidecidability-cbb}
-A table is $\CBB(0)$ if and only if it meets all midpoint-free formal inequalities
-obtained from \ref{eq:cbb-inq}.
+A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:cbb-inq}.
 \end{thm}
+
 
 \begin{thm}{Question}
 What about undecidability theorem for $\CBB(0)$ spaces.
@@ -734,7 +763,7 @@ is necessary and sufficient.
 The necessity was proved by Jihun Kim \cite{kim2026}.
 
 \paragraph{Compact ambient space.}
-As it was proved by Ariel Goodwin \cite{goodwin2026,lytchak2026},
+As Ariel Goodwin showed \cite{goodwin2026,lytchak2026},
 a geodesic $\CAT(0)$ space might have finite sets with noncompact closed convex hull.
 Combining this example with our results naturally leads to the following.
 
