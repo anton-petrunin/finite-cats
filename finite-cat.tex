@@ -1,7 +1,7 @@
- 
 \documentclass[a4paper,10pt]{article}
 \usepackage{hyperref}
 \usepackage{paper-en}
+\usepackage{acts}
 
 \def\thetitle{Finite subsets of CAT(0) spaces}
 \def\theauthors{Nina Lebedeva and Anton Petrunin}
@@ -42,41 +42,578 @@ Is there an algorithm that decides whether a given finite metric space admits an
 Since we cannot feed a real number to an algorithm, this question is not well posed.
 However, the answer is negative even if all squared distances are taken from a fixed finite set $D$ of rational numbers, and in this case the question makes perfect sense; this follows from the undecidability theorem (\ref{thm:undecidability}).
 
+\begin{thm}{Undecidability theorem}\label{thm:undecidability}
+There no algorithm that decides whether a given finite metric space with all squared distances in $\{0,1,3,4,12,13,15,16\}$
+admits an isometric embedding into a geodesic $\CAT(0)$ space.
+\end{thm}
+
 On the other hand our semidecidability theorem (\ref{thm:semidecidability}) provides a sequence of inequalities characterizing finite subsets of geodesic $\CAT(0)$ spaces.
+An observations made Alexandr Andoni, Assaf Naor, and Ofer Neiman \cite{ANN} extends this characterization to arbitrary metric spaces;
+moreover, one can alow a fixed distortion (\ref{thm:bilip}).
 The construction is given by explicit algebraic procedure that starts from the midpoint inequality.
 All the inequalities linear in squared distances with rational coefficients.
 For finite metric spaces with rational squared distances, each sequence gives a readily implementable semi-decision procedure for nonembeddability in the corresponding class.
 
 In particular, nonembeddability is semidecidable, whereas embeddability is not.
-Let us point out one consequence of these two theorems.
-The inequalities in our sequence are obtained by elementary algebraic manipulations starting from the midpoint inequality.
+Let us point out that the inequalities in the semidecidability theorem are obtained by elementary algebraic manipulations starting from the midpoint inequality.
 In particular, any initial segment of the sequence can be constructed algorithmically.
-Suppose we restrict ourselves to $n$-point metric spaces with squared distances in $D$.
-Since there are only finitely many such spaces up to isometry, it suffices to check the first $N(n)$ inequalities in the corresponding sequence.
-However, by the undecidability theorem, $N(n)$ cannot be bounded above by any computable function of $n$.
-Furthermore, by the undecidability theorem, the same holds for any other sequence of inequalities
-giving such a characterization,
-provided that the inequalities can be generated
-and checked algorithmically.
+Now suppose we restrict ourselves to $n$-point metric spaces with squared distances in $D$.
+Since there are only finitely many such spaces up to isometry, it suffices to check the first $N(n,D)$ inequalities in the corresponding sequence.
+By the undecidability theorem, $N(n,D)$ cannot be bounded above by any computable function of $n$ and $D$.
+Furthermore, the same holds for any other sequence of inequalities giving such a characterization, provided that the inequalities can be generated and checked algorithmically.
 
 In the final section we discuss related questions and answers, including analogous question for $\CBB(0)$ spaces.
 
-\section{The meat}
+\section{Midpoint comparison}
 
-\begin{thm}{Undecidability theorem}\label{thm:undecidability}
-%There is a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ such that no algorithm can distinguish the following two cases for a given finite metric space $\spc M$, assuming that one of them holds.
-%\begin{enumerate}[(a)]
-%\item $\spc M$ admits an isometric embedding into $\spc Z$.
-%\item $\spc M$ admits no isometric embedding into any geodesic $\CAT(0)$ space.
-%\end{enumerate}
-%This holds even if all squared distances in $\spc M$ belong to
-%\[\{0,1,3,4,12,13,15,16\}.\]
+Let us denote by $|v-w|$ the distance between points $v$ and $w$, and let $\langle vw\rangle$ be any midpoint between them.
+
+Recall that a geodesic space is $\CAT(0)$ if and only~if
+\[0\le 4\cdot|\langle vw\rangle-x|^2
+\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
+\eqlbl{eq:cat-inq}\]
+for any three points $x$, $v$, and $w$ and any choice of the midpoint $\langle vw\rangle$.
+The first inequality holds in any metric space.
+The second compares a median with the corresponding median of the Euclidean model triangle.
+
+The only-if part follows from the definition.
+Further, by repeated bisection and continuity, midpoint comparison is equivalent to point-on-side comparison \cite[8.14(b)]{AKP}.
+Moreover, for each pair $v,w$ it suffices to choose one midpoint $\langle vw\rangle$ such that the corresponding inequality holds for all $x$ (compare \cite[8.19]{AKP}).
+Thus the if part follows.
+
+\paragraph{Formal inequalities.}
+Let us derive more inequalities from \ref{eq:cat-inq} by a formal algebraic procedure.
+
+Start with a finite set of \emph{labels} $F_1$.
+Each label $v\in F_1$ is a \emph{term} of \emph{degree} one.
+Given any two terms $v$ and $w$, we may form a new term $\langle vw\rangle$ that will be called a \emph{formal midpoint}.
+We assume that $\langle vw\rangle=\langle wv\rangle$ and its \emph{degree} is the sum of the degrees of $v$ and $w$.
+The set of all terms of degree at most $n$ will be denoted by $F_n$, so $F_\infty$ is the set of all terms.
+
+For any two terms $v$ and $w$, introduce a formal symbol $[v,w]$.
+Given terms $x$, $v$, and $w$, we can always write two \emph{basic inequalities}:
+\[0\le 4\cdot [\langle vw\rangle,x]\le 2\cdot[x,v]+2\cdot[x,w]-[v,w],
+\eqlbl{eq:basic-cat}\]
+which encode \ref{eq:cat-inq}.
+We can add them, multiply by a positive rationals, apply the identities $[v,w]=[w,v]$ and $[v,v]\z=0$, and do the usual cancellations and carry-overs;
+any obtained expression will be called \emph{formal inequality}.
+
+This way we might get a \emph{midpoint-free} formal inequality;
+that is, after cancellation all remaining terms have degree one.
+For example, the quadrilateral inequality can be encoded as
+\begin{align*}
+[x,y]+[v,w]&\le [x,v]+[x,w]+[y,v]+[y,w]
+\intertext{and it can be obtained from the following basic inequalities:}
+4\cdot [\langle vw\rangle,x]&\le 2\cdot[x,v]+2\cdot[x,w]-[v,w],\\
+4\cdot [\langle vw\rangle,y]&\le 2\cdot[y,v]+2\cdot[y,w]-[v,w],\\
+8\cdot [\langle vw\rangle,\langle xy\rangle]&\le 4\cdot [\langle vw\rangle,x]+4\cdot [\langle vw\rangle,y]-2\cdot[x,y],\\
+0&\le 8\cdot [\langle vw\rangle,\langle xy\rangle].
+\end{align*}
+
+Since \ref{eq:basic-cat} encodes \ref{eq:cat-inq}, we can use elements of $F_1$ to label points in a geodesic $\CAT(0)$ space, and label recursively label midpoints by formal midpoints,
+then exachanging each expression $[v,w]$ by $|v-w|^2$ gives a valid inequality.
+
+\section{Semidecidability}
+
+Recall that $F_1$ is a finite set.
+A \emph{table} (or \emph{$F_1$-table}) is a function $T\colon F_1\times F_1\to \mathbb{R}$ such that $T(v,v)=0$ and $T(v,w)=T(w,v)$ for any $v,w\in F_1$.
+
+We say that $T$ is a $\CAT(0)$ table if one can label some points of a geodesic $\CAT(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$; different labels may correspond to the same point.
+
+\begin{thm}{Semidecidability theorem}\label{thm:semidecidability}\label{thm:finite-cat+cbb}
+A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
+obtained from \ref{eq:basic-cat}.
 \end{thm}
 
-\begin{thm}{Semidecidability theorem}\label{thm:semidecidability}
-%A table is $\CAT(0)$ if and only if it meets all midpoint-free formal inequalities
-%obtained from \ref{eq:basic-cat}.
+Note that in the the entries of the table are a priori arbitrary real numbers, subject only to symmetry and zero diagonal.
+In particular, we do not assume the triangle inequality for the corresponding distances.
+
+Every formal inequality can be written in а \emph{reduced form}
+with only positive coefficients no symbol $[v,w]$ on both sides.
+By \cite[Proposition 3 and Remark 4]{ANN} we get the following.
+
+\begin{thm}{Corollary}\label{thm:bilip}
+Let $L\ge 1$.
+A metric space $\spc{X}$ embeds with distortion at most $L$ into a
+$\CAT(0)$ space if and only if every finite tuple in $\spc{X}$ satisfies
+$A\le L^2\cdot B$ for each midpoint-free formal inequality $A\le B$ reduced form from obtained from basic inequalities \ref{eq:basic-cat}.
 \end{thm}
+
+For $L=1$ it gives an extension of the theorem to arbitrary metric spaces.
+
+
+\paragraph{Proof of \ref{thm:semidecidability}.}
+The only-if part follows since any formal inequality corresponds to a valid inequality in every geodesic $\CAT(0)$ space;
+in particular, it holds for midpoint-free inequalities.
+
+Suppose now that an $F_1$-table $T$ meets all midpoint-free formal inequalities.
+Note that $T(v,w)\ge 0$ for any $v,w\in F_1$.
+
+\parit{Assignment.}
+We will assign a real value to expressions $[v,w]$ for every two terms $v,w\in F_\infty$ such that
+the assignmenst meets all formal inequalities,
+$[v,w]\z=T(v,w)$ for any $v,w\in F_1$,
+and $[v,v]=0$ and $[v,w]=[w,v]$ for any $v,w\in F_\infty$.
+
+Let $M$ be the largest entry of $T$.
+Consider the space $K_0$ of assignments with values in $[0,M]$ that meet the conditions above.
+Note that $K_0$ is compact; we assume that $K$ comes with the product topology.
+Let $K_n$ be the closed subset of $K_0$ defined by all basic inequalities (those which are defined by \ref{eq:basic-cat}) involving only terms in $F_n$.
+Clearly,
+\[K_0\supset K_1\supset K_2\supset\ldots\]
+
+Let us show that $K_n\ne\varnothing$ for every positive integer $n$.
+By the finite intersection property, this will imply that $K_\infty=\bigcap_n K_n\ne\varnothing$ is nonempty.
+
+First disregard the upper bound $M$.
+By the one-dimensional Helly theorem, we can eliminate one unknown at a time by comparing each of its lower bounds with each of its upper bounds.
+Observe that this procedure produces only formal inequalities.
+Thus we arrive at a finite system of midpoint-free formal inequalities.
+By assumption, all of them hold.
+Therefore the original system has a solution.
+Now, since
+\[[\langle vw\rangle,x]\le\tfrac12\cdot([v,x]+[w,x]),\]
+induction on the sum of degrees shows that all the entries of this solution are at most $M$.
+
+Choosing any element of $K_\infty$, give us the required assignment.
+
+\parit{Metric.}
+Since $[v,w]\ge 0$, we can set $|v-w|\df\sqrt{[v,w]}$.
+Let us show that this defines a semimetric on $F_\infty$.
+
+By construction, \ref{eq:cat-inq} holds for any $x$, $v$, and $w$ in $F_\infty$.
+Substituting $v$, $w$, and $\langle vw\rangle$ for $x$, we get
+\[|v-\langle vw\rangle|=|w-\langle vw\rangle|=\tfrac12\cdot|v-w|;\]
+
+Choose two terms $v$ and $w$;
+define
+\[\gamma(0)=v,\quad \gamma(1)=w,\quad\text{and}\quad\gamma(\tfrac k{2^n})=\langle \gamma(\tfrac {k-1}{2^n})\,\gamma(\tfrac {k+1}{2^n})\rangle\]
+assuming that $\tfrac k{2^n}\in [0,1]$, where $n$ is integer and $k$ is odd.
+This defines $\gamma(t)$ for any dyadic rational $t\in [0,1]$;
+repeatedly applying \ref{eq:cat-inq}, we also get
+\[|x-\gamma(t)|^2\le (1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2.\]
+
+If $|v-w|> |x-v|+|x-w|$, then the inequality would not hold for $t$ between
+$\tfrac{|x-v|}{|v-w|}$ and $1-\tfrac{|x-w|}{|v-w|}$.
+Thus $F_\infty$ is a semimetric space.
+
+\parit{Completion.}
+Let us pass to the metric space corresponding to $F_\infty$, but keep the same notation $F_\infty$.
+Applying \ref{eq:cat-inq} twice, we get
+\[2\cdot|\langle xv\rangle-\langle xw\rangle|
+\le |v-w|.\]
+Hence the midpoint operation extends continuously
+to the completion $\bar F_\infty$.
+Now $\bar F_\infty$ is complete and has midpoints.
+By Menger's lemma, $\bar F_\infty$ is geodesic.
+
+Finally, \ref{eq:cat-inq} passes to the limit,
+so $\bar F_\infty$ is $\CAT(0)$.
+\qeds
+
+\section{Small cone}
+
+We now turn to the proof of the undecidability theorem (\ref{thm:undecidability}).
+The following construction brings us half way thru the proof;
+it is based on the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
+
+\begin{thm}{Lemma}\label{lem:small-cone}
+Given a group $G$ with a finite set of generators $S$, there is a connected graph $\Sigma$ with a finite set of vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
+\begin{enumerate}[(a)]
+\item\label{lem:small-cone:6} Any cycle in $\Sigma$ has at least 6 edges.
+\item\label{lem:small-cone:rhombus} For any nontrivial element $g\in G$ and any vertex $p$, every path from $p$ to $g\cdot p$ has at least 3 edges.
+\item\label{lem:small-cone:fund-dom} Every vertex of $\Sigma$ can be written as $g\cdot p_i$ for some $g\in G$ and some $i$.
+\item\label{lem:small-cone:path} For each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices $p_j$ and $p_k$ of the given set.
+\end{enumerate}
+\end{thm}
+
+\paragraph{Proof.}
+Let $\Gamma$ be the incidence graph of the projective plane over the field with huge prime number of elements, say bigger than $10\cdot|S|$.
+This graph is bipartite and has no quadrangles since two points determine a unique line.
+
+Orient the edges of $\Gamma$ along an Euler circuit.
+Reserve the edges by which the circuit first reaches each new vertex; they form a spanning tree.
+At each vertex we still have at least $2\cdot|S|$ incoming edges to label.
+Label two of them by each $s\in S$.
+Label all other edges, including those of the tree, by~$1$.
+
+Number the vertices of $\Gamma$ from $1$ to $n$.
+Construct a graph $\Sigma$ with $\Vert\Sigma\z=G\times\Vert\Gamma$ by lifting each edge of $\Gamma$, including those labeled by $1$, according to the rule
+\[\text{if}\qquad
+j\xrightarrow{a}i,
+\quad\text{then}\qquad
+(g,j)\xrightarrow{a}(g\cdot a,i)
+\quad\text{for all }g\in G.\]
+Note that $h\cdot(g,i)=(h\cdot g,i)$ defines a left action on $\Sigma$.
+Forget the orientations and labels.
+
+The tree connects all vertices with the same first coordinate, and the letters generate $G$.
+Hence $\Sigma$ is connected.
+The projection $\Sigma\to\Gamma$ is a covering.
+Thus \ref{lem:small-cone:6} holds, and so does \ref{lem:small-cone:rhombus}, since a shortest path between distinct lifts of a vertex projects to a closed walk with no backtracking.
+
+Set $p_i=(1,i)$.
+Then \ref{lem:small-cone:fund-dom} is clear.
+For \ref{lem:small-cone:path}, take the two edges labeled by $s$ entering $i$.
+If they start at $j$ and $k$, their lifts ending at $(s,i)$ start at $p_j$ and $p_k$.
+In particular, $j$ and $k$ can be found from the labeled graph $\Gamma$ alone.
+\qeds
+
+If the word problem in $G$ is unsolvable, then the graph $\Sigma$ provided by lemma gives a large sourse of undecidable problems.
+For example, one cannot decise if a given finite graph (or even a tree) is embeddable in $\Sigma$.
+A type of such problem will be used in encodding part of the proof.
+
+\begin{thm}{Proposition}\label{prop:small-cone}
+Given a group $G$ with a finite set of generators $S$, there is a $\CAT(0)$ cone $\spc{F}$ with a finite set of unit vectors $p_1,\dots,p_n$ and an isometric action $G\acts \spc{F}$ such that
+\begin{enumerate}[(a)]
+\item\label{prop:small-cone:H} For each $s\in S$ and each $i$, there are $j,k$ such that
+\[|p_j-s\cdot p_i|=|p_k-s\cdot p_i|=1,
+\quad\text{and}\quad
+|p_j-p_k|=\sqrt3.\]
+\item\label{prop:small-cone:opposite} The tip $o\in \spc{F}$ is the midpoint of $p_i$ and $g\cdot p_i$ for every $p_i$ and every nontrivial $g\in G$.
+\end{enumerate}
+\end{thm}
+
+If $H$ denotes the convex hull of $\{p_1,\dots,p_n\}$, then \ref{prop:small-cone:H} implies that
+\[\tfrac 12\cdot (s\cdot H)\subset H\]
+for any $s\in S$;
+here multiplication by $s$ defined by the action $G\acts \spc{F}$ and by the multiplication by $\tfrac 12$ is recaling of $\spc{F}$.
+In particular, $H$ contains a nontrivial initial segment of every ray from the tip $o$ of $\spc{F}$.
+
+\paragraph{Proof.}
+We can assume that $S=S^{-1}$.
+
+Suppose $\Sigma$ is provided by \ref{lem:small-cone}.
+Give each edge of $\Sigma$ length $\tfrac\pi3$.
+By \ref{lem:small-cone}\ref{lem:small-cone:6}, every cycle in $\Sigma$ has length at least $2\cdot\pi$.
+Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $\spc{F}=\Cone\Sigma$ is $\CAT(0)$.
+
+The action of $G$ extends to $\spc{F}$ by isometries.
+We identify each vertex with the corresponding unit vector.
+Part (b) follows from \ref{lem:small-cone}(b).
+Note that the squared distance in $\spc{F}$ between any two vertices belongs to $\{0,1,3,4\}$.
+
+The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}\ref{lem:small-cone:path} is a shortest path of length $\tfrac{2\cdot\pi}3$ in $\Sigma$.
+In $\spc{F}$ these points lie in the flat sector over this path, $o,p_j,s\cdot p_i,p_k$ form a rhombus made of two unit equilateral triangles.
+This proves \ref{prop:small-cone:H}.
+\qeds
+
+\section{Diagrams}
+
+Let $G=\langle\, S\mid R\,\rangle$ be a finite presentation of a group with unsolvable word problem, and let $\spc{V}$ be a $\CAT(0)$ cone with tip $o$.
+
+Suppose we allowed to choose a finte list of unit vectors $p,q,x,\ldots$ in $\spc{V}$ (repetitions are allowed) and may impose two types of conditions
+\[
+p\xrightarrow{s}q,
+\qquad
+\langle p q\rangle=\langle ox\rangle,
+\qquad
+\langle p q\rangle=o,
+\]
+where $s\in S$ and $\langle p q\rangle$ denotes the midpoint of $p$ and $q$.
+Thus we can the configuration in \ref{prop:small-cone}\ref{prop:small-cone:H}; we can also see pairs of opposite vectors in $\spc{V}$.
+We assume that all arrows labeled by the same letter must extend to a single isometry between the convex subcones generated by their tails and heads respectively, and this isometry must fix the tip.
+
+Note that the word problem in $G$ can be encoded by such a diagram.
+Since the word problem in $G$ is undecidable, it is undecidable whether a given diagram of this type can be realized in some $\CAT(0)$ cone.
+
+Indeed, for each $s$ and $i$, prescribe
+\[
+p_i\xrightarrow{s}q_{s,i},
+\qquad
+\langle p_j,p_k\rangle=\langle o q_{s,i}\rangle,
+\]
+where $j$ and $k$ are as in \ref{prop:small-cone}\ref{prop:small-cone:H}.
+For each relation in $R$, draw a closed path spelling this relation at each $p_i$.
+Finally, draw a path spelling the given word $w$ starting at $p_1$ and require its ends to be opposite.
+Here we read words from right to left.
+
+If $w\ne1$, the constructed action $G\acts \spc{F}$ gives a realization of this diagram using only vertices of $\Sigma$.
+Conversely, in any realization, the midpoint conditions in \ref{prop:small-cone} imply that each letter maps the convex subcone generated by $p_1,\dots,p_n$ into itself.
+Each relation fixes its generators and hence the entire subcone.
+Thus we get an action of $G$ on this subcone.
+In particular, $w\ne1$.
+
+It remains to encode the arrows in purely metric terms; this will be done by adding extra points to the list with proscribed certain distances.
+Most of the distances between points on the list will play no role and can be chosen arbitrary from our finite list.
+This will result in a family of finite metric spaces $\mathfrak M_w$ for each word $w$.
+
+The encoding has to satisfy two requirements.
+\begin{itemize}
+\item \emph{Realizability.}
+Our realization in $\spc{F}$ must admit the required metric decoration.
+For this purpose we construct a larger cone $\spc Z$.
+\item \emph{Rigidity.}
+From any realization of the resulting distance constraints in a geodesic $\CAT(0)$ space we must recover a realization of the original diagram in a tangent cone.
+Here we use rigidity of flat rectangles.
+\end{itemize}
+
+\section{Metric encoding}
+
+We will use a finite list of labels and prescribe distances between some pairs of labels.
+Different labels may represent the same point.
+
+First, replace each condition $\langle pq\rangle=\langle ox\rangle$ with $x\ne o$ by
+\[|p-x|=|q-x|=1,
+\qquad
+|p-q|=\sqrt3.\]
+If $x=o$, prescribe $|p-q|=2$ instead.
+
+\paragraph{Points and distances.}
+By prescribing a rectangle $ABCD$ of size $a\times b$ we mean prescribing all six distances between its vertices so that they agree with those in a Euclidean rectangle with sides $AB$ and $BC$ of lengths $a$ and $b$ respectively.
+
+Set $a=\sqrt3$.
+The choice of this constant will be explained later.
+
+Introduce two labels $A$ and $B$ and prescribe
+\[|o-A|=|o-B|=a,\qquad |A-B|=2\cdot a.\]
+
+For each unit vector $p$ in the diagram, introduce two labels $p_A$ and $p_B$ and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
+
+Think of $p$ as the midpoint of $p_A$ and $p_B$.
+In particular, $p$ itself does not appear on our list of labels.
+
+To encode a distance $|p-q|=d$, prescribe a rectangle $p_Ap_Bq_Bq_A$ of size $2\cdot a\times d$.
+
+\paragraph{Arrows.}
+For each letter $s\in S$, introduce a label $C_s$ and prescribe
+\[|o-C_s|=a,
+\qquad
+|A-C_s|=|B-C_s|=2\cdot a.\]
+
+To encode an arrow $p\xrightarrow{s}q$, introduce one more label $z$ and prescribe two rectangles
+\[AC_szp_A
+\qquad\text{and}\qquad
+C_sBq_Bz,\]
+both of size $2\cdot a\times1$.
+
+Note that all arrows labeled by $s$ share the same $C_s$, but each has its own $z$.
+
+Intuitively, we may think of the arrow $p\xrightarrow{s}q$ as a composition of four shifts
+\[
+\begin{array}{ccccccccc}
+p&\mapsto&p_A&\mapsto&z&\mapsto&q_B&\mapsto&q\\
+o&\mapsto&A&\mapsto&C_s&\mapsto&B&\mapsto&o.
+\end{array}
+\]
+The second row describes what happens to $o$ under the same shifts.
+
+This completes the description of the metric encoding.
+
+\section{Rigidity}
+
+\begin{thm}{Rigidity lemma}\label{lem:rigidity}
+Suppose that the metric encoding of a diagram admits a realization in a geodesic $\CAT(0)$ space $\spc X$.
+Then the original diagram admits a realization in the tangent cone $\spc V=\mathrm{T}_o\spc X$.
+Moreover, this realization is given by $p\mapsto\log_o\langle p_Ap_B\rangle$.
+\end{thm}
+
+
+
+\paragraph{Proof.}
+Recall that if four points in a geodesic $\CAT(0)$ space have the same mutual distances as the vertices of a Euclidean parallelogram, then their convex hull is isometric to this parallelogram.
+
+Set $p=\langle p_Ap_B\rangle$ for each $p$ in the diagram.
+By construction, $|o-p|=1$ and all the prescribed distances between these points are as required.
+In particular, each midpoint condition $\langle pq\rangle=\langle ox\rangle$ is satisfied since $o,p,x,q$ form a flat rhombus.
+The conditions $\langle pq\rangle=o$ are satisfied as well.
+
+Pass to the tangent cone $\spc V=\mathrm{T}_o\spc X$.
+Let us keep the same notation for the images of points under $\log_o$.
+Note that $\log_o$ is distance preserving on any flat convex set containing $o$.
+In particular, all the rhombi and all the rectangles used to encode points and arrows survive this passage.
+
+It remains to check the condition on the arrows.
+
+Consider all our rectangles with a common base $UV$ such that $o=\langle UV\rangle$.
+Applying homotheties centered at $o$, we can extend each of these rectangles to a flat half-plane.
+All these half-planes have the same boundary line $\ell$.
+
+By the splitting theorem for the parallel set of a line, all these half-planes lie in a convex subset of $\spc V$ that splits as $\ell\times\spc Y$.
+Therefore we can shift all these rectangles simultaneously in the direction of $\ell$.
+
+Fix a letter $s$.
+Applying this observation to the bases $AB$, $AC_s$, $C_sB$, and again $AB$, we can perform the four shifts
+\[
+\begin{array}{ccccccccc}
+p&\mapsto&p_A&\mapsto&z&\mapsto&q_B&\mapsto&q\\
+o&\mapsto&A&\mapsto&C_s&\mapsto&B&\mapsto&o
+\end{array}
+\]
+simultaneously for all arrows $p\xrightarrow{s}q$.
+
+Each shift maps the convex hull of one column isometrically onto the convex hull of the next column.
+Their composition fixes $o$.
+Therefore it extends by homotheties centered at $o$ to an isometry between the convex subcones generated by the tails and heads of all arrows labeled by $s$.
+
+Thus we obtain a realization of the original diagram in $\spc V$.
+\qeds
+
+\section{Realizability}
+
+\begin{thm}{Realizability lemma}\label{lem:realizability}
+There is a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ containing $\spc F$ as a subcone with the same tip $o$ and a finite set $D$ of rational numbers
+with the following property.
+
+Suppose that a diagram is realized in $\spc F$ using only vertices of $\Sigma$,
+with $q=s\cdot p$ for each arrow $p\xrightarrow{s}q$.
+Then its metric encoding admits a realization in $\spc Z$ such that
+\[p=\langle p_Ap_B\rangle\]
+for each $p$ in the diagram, and all squared distances between labeled points belong to $D$.
+\end{thm}
+
+\paragraph{Proof.}
+Start with the product $\RR\times\spc F$ and identify $\spc F$ with $\{0\}\times\spc F$.
+Set
+\[A=(-a,o),\qquad B=(a,o),\]
+and
+\[p_A=(-a,p),\qquad p_B=(a,p)\]
+for each $p$ in the diagram.
+
+This takes care of all the prescribed rectangles except those encoding the arrows.
+
+For each letter $s$, we want to provide a detour from $A$ to $B$ via $C_s$.
+Moving directly from $A$ to $B$ along the first factor, we get from $p_A$ to $p_B$.
+Taking the detour, we should get from $p_A$ to $q_B$, where $q=s\cdot p$.
+
+To this end we will use two more copies of $\RR\times\spc F$, one for $AC_s$ and one for $C_sB$.
+Let us call these copies \emph{blocks}.
+
+Let us see how to glue two blocks at $A$.
+It is natural to identify the two copies of the unit ball in $\{-a\}\times\spc F$ centered at $A$.
+Since we want the resulting space to be a cone, we identify the entire subcones spanned by these balls.
+
+This leads us to consider the following two convex subcones in each block
+\[K_\pm=\set{(t,f)\in\RR\times\spc F}{\pm t\ge a\cdot|f|}.\]
+
+It will be convenient to have a block for each pair of points $A,B,C_s$, $s\in S$.
+This way any two labeled points will lie in a common block, which will simplify the calculation of distances.
+
+Consider the complete graph $\Delta$ with vertices $A,B$ and $C_s$ for all $s\in S$.
+To each edge $UV$ of $\Delta$ assign a block $\RR\times\spc F$ with $K_-$ and $K_+$ assigned to $U$ and $V$ respectively.
+
+At each vertex of $\Delta$, glue together all the subcones assigned to this vertex by identifying points with the same $|t|$ and $f$.
+
+We make one exception.
+When gluing the block $C_sB$ to the block $AB$ at $B$, identify
+\[(t,f)_{C_sB}\sim(t,s\cdot f)_{AB}.\]
+
+Here we use the block $AB$ as a reference for all the identifications at $B$.
+
+More precisely, we perform the described gluings on the unit links of the blocks.
+Denote the resulting space equipped with the induced length metric by $\spc L$ and set $\spc Z=\Cone\spc L$.
+
+Let us first finish the proof modulo the following.
+
+\begin{thm}{Claim}
+The cone $\spc Z$ is $\CAT(0)$
+and each block embeds isometrically into $\spc Z$.
+\end{thm}
+
+Set
+\[C_s=(a,o)_{AC_s}=(-a,o)_{C_sB}.\]
+For each arrow $p\xrightarrow{s}q$, set
+\[z=(a,p)_{AC_s}=(-a,p)_{C_sB}.\]
+Since
+\[(a,p)_{C_sB}=(a,s\cdot p)_{AB}=q_B,\]
+we get the required rectangles $AC_szp_A$ and $C_sBq_Bz$ in the corresponding blocks.
+
+It remains to observe that any two labeled points
+lie in a common block.
+In this block, their first coordinates belong to $\{-a,0,a\}$
+and their second coordinates are either the tip of $\spc F$
+or vertices of $\Sigma$.
+Note that the action of $G$ preserves both the tip
+and the set of vertices.
+
+Therefore, the squared distance between two labeled points
+distinct from $o$ belongs to
+\[\{0,1,3,4\}\quad\text{or}\quad
+4\cdot a^2+\{0,1,3,4\},\]
+depending on whether their first coordinates agree or not.
+The squared distance from $o$ is either $a^2$ or $a^2+1$.
+
+Since $a=\sqrt3$, we can take
+\[D=\{0,1,3,4,12,13,15,16\}.\]\qedsf
+
+\paragraph{Proof of the claim.}
+The unit link of each block is a spherical suspension over $\Sigma$.
+In particular, it is $\CAT(1)$.
+
+The subcones $K_+$ and $K_-$ cut out two closed balls of radius $\arctan\tfrac1a=\tfrac\pi6$ centered at the poles of the suspension.
+In particular, these balls are convex and the distance between them is $\tfrac{2\cdot\pi}3$.
+
+Equip each edge of $\Delta$ with length $\tfrac{2\cdot\pi}3$.
+Observe that there is a natural short map $\spc L\to\Delta$ that collapses each of the balls to the corresponding vertex and maps the remaining part of each suspension onto the corresponding edge according to latitude.
+
+Let $\tilde\Delta$ be the universal covering tree of $\Delta$.
+Repeating the same gluing construction over $\tilde\Delta$ instead of $\Delta$, we obtain a covering $\tilde{\spc L}\to\spc L$.
+
+By Reshetnyak's gluing theorem, the part of $\tilde{\spc L}$ over any finite subtree of $\tilde\Delta$ is $\CAT(1)$.
+Since the projection $\tilde{\spc L}\to\tilde\Delta$ is short and $\tilde\Delta$ is locally finite, the same holds for $\tilde{\spc L}$.
+
+Note that any two distinct lifts of the same point in $\spc L$
+lie at distance at least $2\cdot\pi$ from each other.
+Indeed, the same holds for their projections to $\tilde\Delta$
+since every cycle in $\Delta$ has length at least $2\cdot\pi$.
+
+It follows that any two paths of length less than $\pi$
+with common endpoints in $\spc L$,
+lifted from the same point, have the same endpoint.
+Therefore, any two points at distance less than $\pi$
+in $\spc L$ can be joined by a shortest path.
+Moreover, any geodesic triangle of perimeter less than $2\cdot\pi$
+lifts to a geodesic triangle in $\tilde{\spc L}$.
+Hence $\spc L$ is $\CAT(1)$.
+
+By the same gluing theorem, each suspension embeds isometrically
+into $\tilde{\spc L}$.
+Since its diameter is $\pi$,
+the covering projection preserves all distances within this suspension.
+
+It follows that $\spc Z=\Cone\spc L$ is $\CAT(0)$
+and each block embeds isometrically into $\spc Z$.
+\qeds
+
+\section{Final step}
+
+We are ready to prove the following theorem.
+
+\begin{thm}{Theorem}\label{thm:undecidability+}
+Given a finite group presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem,
+we can construct a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ and a family of finite metric spaces $\mathfrak{M}_w$ for each word $w$ with letters in $S$ such that the following hold.
+\begin{enumerate}
+\item All squared distances in spaces of $\mathfrak{M}_w$ belong to $\{0,$ $1,$ $3,$ $4,$ $12,$ $13,$ $15,$ $16\}$.
+\item If $w=1$ in $G$, then no member of $\mathfrak{M}_w$ embeds isometrically into a geodesic $\CAT(0)$ space.
+\item If $w\ne 1$ in $G$, then at least one member of $\mathfrak{M}_w$ embeds isometrically into~$\spc Z$.
+\end{enumerate}
+\end{thm}
+
+\paragraph{Proof of \ref{thm:undecidability} modulo \ref{thm:undecidability+}.}
+Suppose there is an algorithm that solves the embedding problem.
+Then by \ref{thm:undecidability+} it solves the word problem in $G$, which leads to a contradiction.
+
+Indeed, run it on all members of the list in parallel.
+Stop as soon as one answer is yes or all answers are no.
+\qeds
+
+
+\paragraph{Proof of \ref{thm:undecidability+}.}
+Given a word $w$, construct the corresponding diagram
+and its metric encoding.
+Fill in the missing squared distances in all possible ways
+by elements of $\{0,$ $1,$ $3,$ $4,$ $12,$ $13,$ $15,$ $16\}$.
+Keep only the resulting semimetrics
+and identify labels at zero distance from each other.
+This gives the required finite list $\mathfrak M_w$.
+
+Indeed, if $w=1$, then by the rigidity lemma
+no member of $\mathfrak M_w$ admits an isometric embedding
+into a geodesic $\CAT(0)$ space.
+If $w\ne1$, then by the realizability lemma
+at least one member of $\mathfrak M_w$
+admits an isometric embedding into $\spc Z$.
+\qeds
 
 \section{Remarks}
 
@@ -88,7 +625,11 @@ One has to redefine basic inequalities as
 In the definition of $K_0$, we assume that
 \[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
 (this inequality is used instead of $[v,w]\le M$).
-And instead of completion $\bar F_\infty$ we have to pass to its ultrcompletion $F_\infty^\omega$.
+The triangle inequality follows since that function $t\mapsto $
+And instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$.
+After constructing map $t\mapsto \gamma(t)$ for dyadic rationals $t\in[0,1]$, we apply applying \ref{eq:cbb-inq}, to show that $t\mapsto|x-\gamma(t)|^2-t^2\cdot|v-w|^2$ is concave.
+This leads to the triangle inequality.
+Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$.
 
 The characterization of 4-point subsets in $\CAT(0)$ and
 $\CBB(0)$ spaces goes back to Abraham Wald \cite{wald1935};
