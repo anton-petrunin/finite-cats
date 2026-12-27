@@ -29,6 +29,7 @@ pdfauthor={\theauthors}}
 \begin{abstract}
 We discuss algorithmic aspects of the following question:
 Does a given finite metric space admit an isometric embedding into a geodesic $\CAT(0)$ space?
+We show that nonembeddability is semidecidable, whereas embeddability is not, even if all squared distances belong to a fixed finite set of integers.
 \end{abstract}
 
 \section{Introduction}
@@ -83,7 +84,6 @@ Given a word $w$, we will effectively construct a finite list $\mathfrak{M}_w$ o
 \item\label{intro:Z} If $w\ne 1$ in $G$, then at least one member of $\mathfrak{M}_w$ embeds isometrically into a fixed geodesic $\CAT(0)$ space $\spc Z$ independent of $w$.
 \end{itemize}
 
-
 Notice that an algorithm solving the embedding problem would solve the word problem in $G$.
 Indeed, run it on all members of the list in parallel.
 Stop as soon as one answer is yes or all answers are no.
@@ -97,7 +97,7 @@ In Section~\ref{sec:Diagrams} we associate a diagram with each word $w$.
 If $w\ne1$, the diagram can be drawn in $\spc F$.
 If $w=1$, it cannot be drawn in any $\CAT(0)$ cone.
 
-In Section~\ref{sec:Metric encoding} we encode diagrams by prescribing distances between certain pairs of points.
+In Section~\ref{sec:Metric encoding} we encode diagrams by prescribing distances between certain pairs of points. We use rectangles to encode partial isometries by distances and rhombi to force these isometries to preserve a common subcone.
 The following two sections prove the needed properties.
 
 In Section \ref{sec:Final step} we formulate a stronger version of the undecidability theorem and prove it.
@@ -265,7 +265,7 @@ so $\bar F_\infty$ is $\CAT(0)$.
 \section{Small cone}\label{sec:Small cone}
 
 \begin{thm}{Lemma}\label{lem:small-cone}
-Given a group $G$ with a finite set of generators $S$, there is a connected graph $\Sigma$ with a finite set of vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
+Given a group $G$ with a finite set of generators $S$, there is a connected graph $\Sigma$ with distinguished vertices $p_1,\dots,p_n$ and an action $G\acts \Sigma$ such that
 \begin{enumerate}[(a)]
 \item\label{lem:small-cone:6} Any cycle in $\Sigma$ has at least 6 edges.
 \item\label{lem:small-cone:rhombus} For any nontrivial element $g\in G$ and any vertex $p$, every path from $p$ to $g\cdot p$ has at least 3 edges.
@@ -609,7 +609,8 @@ Pulling back this covering along $\spc L\to\Delta$ gives a covering $\tilde{\spc
 In other words, we repeat the same gluing construction over $\tilde\Delta$.
 
 By Reshetnyak's gluing theorem, the part of $\tilde{\spc L}$ over any finite subtree of $\tilde\Delta$ is $\CAT(1)$.
-Therefore, the same holds for the whole $\tilde{\spc L}$.
+Since every bounded subset of $\tilde{\spc L}$
+projects into a finite subtree of $\tilde\Delta$, the same holds for the whole $\tilde{\spc L}$.
 
 Note that any two distinct lifts of the same point in $\spc L$
 lie at distance at least $2\cdot\pi$ from each other.
@@ -683,7 +684,7 @@ Namely we have the following.
 A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:cbb-inq}.
 \end{thm}
 
-We say that an $F_1$-table $T$ is a $\CBB(0)$ if one can label some points of a geodesic $\CBB(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
+We say that an $F_1$-table $T$ is $\CBB(0)$ if one can label some points of a geodesic $\CBB(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
 
 \paragraph{Changes in the proof of \ref{thm:semidecidability}.}
 One has to redefine the basic inequalities as
@@ -698,9 +699,9 @@ They encode
 Taking $x=v$, $x=w$ and $x=\langle vw\rangle$,
 we get
 \[0\le[v,w]\quad\text{and}\quad [\langle vw\rangle,v]=[\langle vw\rangle,w]=\tfrac 14\cdot [v,w];\eqlbl{eq:twocbb}\]
-In particular, we can define $|v-w|\df\sqrt{[v,w]}$ and use \ref{eq:cbb-inq-old} latter on.
+In particular, we can define $|v-w|\df\sqrt{[v,w]}$ and use \ref{eq:cbb-inq-old} later on.
 
-Furthermore, by \ref{eq:twocbb} we have $[\langle vw\rangle,x]\le 2\cdot [v,x]+\tfrac12\cdot [v,w]$.
+Furthermore, by \ref{eq:cbb-inq} and \ref{eq:twocbb} we have $[\langle vw\rangle,x]\le 2\cdot [v,x]+\tfrac12\cdot [v,w]$.
 Applying induction we have
 \[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
 for any assignment.
@@ -724,7 +725,7 @@ Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompl
 We obtain a geodesic space with a choice of midpoint $\langle vw\rangle$ for each pair of points $v,w \in F_\infty^\omega$
 such that \ref{eq:cbb-inq-old} holds for any point $x\in F_\infty^\omega$.
 
-This is sufficient to conclude that $F_\infty^\omega$, but we did not find this statement in the literature and decide to leave it as an exercise.
+This is sufficient to conclude that $F_\infty^\omega$ is $\CBB(0)$, but we did not find this statement in the literature and decide to leave it as an exercise.
 Hint: By successive bisection, choose a geodesic satisfying point-on-side comparison for each pair of points.
 Suppose $z$ lies between $x$ and $y$ and $w$ is an interior point of the chosen geodesic $[xz]$.
 Show that the chosen  geodesic $[wy]$ contains $z$.
