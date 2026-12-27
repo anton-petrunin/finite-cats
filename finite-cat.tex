@@ -43,7 +43,7 @@ Since we cannot feed a real number to an algorithm, this question is not well po
 The following theorem gives a negative answer to a more restrictive question, which makes perfect sense.
 
 \begin{thm}{Undecidability theorem}\label{thm:undecidability}
-For some fixed finite set $D$ of rational numbers, there is no algorithm that decides whether a given finite metric space with all squared distances in if a fixed set $D$ of rational numbers
+For some fixed finite set $D$ of rational numbers, there is no algorithm that decides whether a given finite metric space with all squared distances in $D$
 admits an isometric embedding into a geodesic $\CAT(0)$ space.
 
 In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$
@@ -275,7 +275,7 @@ Given a group $G$ with a finite set of generators $S$, there is a connected grap
 \end{thm}
 
 \paragraph{Proof.}
-Let $\Gamma$ be the incidence graph of the projective plane over a field of odd prime order $10\cdot|S|$.
+Let $\Gamma$ be the incidence graph of the projective plane over a field of odd prime order larger than $10\cdot|S|$.
 This graph is bipartite and has no quadrangles since two points determine a unique line.
 Each vertex has large even degree (larger than $10\cdot|S|$).
 
@@ -677,27 +677,40 @@ admits an isometric embedding into $\spc Z$.
 
 \parbf{About nonnegative curvature.}
 The proof of the semidecidability theorem applies to $\CBB(0)$ spaces.
-Let us list the required changes.
+Namely we have the following.
 
+\begin{thm}{Semidecidability theorem}\label{thm:semidecidability-cbb}
+A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:cbb-inq}.
+\end{thm}
+
+We say that an $F_1$-table $T$ is a $\CBB(0)$ if one can label some points of a geodesic $\CBB(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
+
+\paragraph{Changes in the proof of \ref{thm:semidecidability}.}
 One has to redefine the basic inequalities as
 \[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w]
-\le 4\cdot[\langle vw\rangle,x],
+\le 4\cdot[\langle vw\rangle,x].
 \eqlbl{eq:cbb-inq}\]
-which encode
+They encode
 \[0\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
 \le 4\cdot|\langle vw\rangle-x|^2.
 \eqlbl{eq:cbb-inq-old}\]
 
-As before, taking $x=w$, we get $0\le [v,w]$ and define $|v-w|\df\sqrt{[v,w]}$.
+Taking $x=v$, $x=w$ and $x=\langle vw\rangle$,
+we get
+\[0\le[v,w]\quad\text{and}\quad [\langle vw\rangle,v]=[\langle vw\rangle,w]=\tfrac 14\cdot [v,w];\eqlbl{eq:twocbb}\]
+In particular, we can define $|v-w|\df\sqrt{[v,w]}$ and use \ref{eq:cbb-inq-old} latter on.
 
-In the definition of $K_0$, we assume that
-$[v,w]\le M\cdot 10^{\deg v+\deg w}$
-(this inequality is used instead of $[v,w]\le M$).
+Furthermore, by \ref{eq:twocbb} we have $[\langle vw\rangle,x]\le 2\cdot [v,x]+\tfrac12\cdot [v,w]$.
+Applying induction we have
+\[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
+for any assignment.
+This inequality must be used to define $K_0$ (instead of $[v,w]\le M$ in the $\CAT(0)$ case).
 
 For dyadic $t\in[0,1]$, define $\gamma(t)$ as before.
-Repeatedly applying \ref{eq:cbb-inq}, we get
+Repeatedly applying \ref{eq:cbb-inq-old}, we get
 \[(1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2\le |x-\gamma(t)|^2.\]
-Applying this inequality for $x=v$ and $x=w$, we get $|v-\gamma(t)|=t\cdot|v-w|$ and $|w-\gamma(t)|=(1-t)\cdot|v-w|$.
+Applying this inequality for $x=v$, $x=w$, and $x=\gamma(t)$ we get
+\[|v-\gamma(t)|=t\cdot|v-w|\quad\text{and}\quad |w-\gamma(t)|=(1-t)\cdot|v-w|.\]
 Therefore, by \ref{eq:cbb-inq},
 \[|x-\gamma(t)|^2\le 2\cdot |x-v|^2+2\cdot t^2\cdot|v-w|^2.\]
 These inequalities imply
@@ -707,12 +720,17 @@ These inequalities imply
 for any dyadic $t\in [0,1]$, and the triangle inequality
 $|x-w|\le |x-v|+|v-w|$ follows.
 
-Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$, and we have the following.
+Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$.
 We obtain a geodesic space with a choice of midpoint $\langle vw\rangle$ for each pair of points $v,w \in F_\infty^\omega$
 such that \ref{eq:cbb-inq-old} holds for any point $x\in F_\infty^\omega$.
 
 This is sufficient to conclude that $F_\infty^\omega$, but we did not find this statement in the literature and decide to leave it as an exercise.
-As a hint, prove first that uniqueness of midpoint for G-dleta dencce set of pairs $(v,w)\in F_\infty^\omega\times F_\infty^\omega$; this is an analog of Conrard Plaut's  theorem  \cite[8.11]{AKP}
+Hint: By successive bisection, choose a geodesic satisfying point-on-side comparison for each pair of points.
+Suppose $z$ lies between $x$ and $y$ and $w$ is an interior point of the chosen geodesic $[xz]$.
+Show that the chosen  geodesic $[wy]$ contains $z$.
+(Compare to \cite[8.11]{AKP}.)
+\qeds
+
 
 %Repeating the standard proof \cite[8.14]{AKP} for this choice of geodesic implies that $F_\infty^\omega$ is $\CBB(0)$.
 %??? \cite[10.21]{AKP}
@@ -732,13 +750,9 @@ As a hint, prove first that uniqueness of midpoint for G-dleta dencce set of pai
 %Thus $F_\infty^\omega$ is $\CBB(0)$.
 
 
-\begin{thm}{Semidecidability theorem}\label{thm:semidecidability-cbb}
-A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:cbb-inq}.
-\end{thm}
-
 
 \begin{thm}{Question}
-What about undecidability theorem for $\CBB(0)$ spaces.
+What about the undecidability theorem for $\CBB(0)$ spaces?
 \end{thm}
 
 
