@@ -52,7 +52,7 @@ dOt z.o, z.p, z.A, z.oo, z.C, z.ooo, z.B, z.oooo, z.pA, z.z, z.qB, z.q;
 label.top (btex $p$ etex,  z.p);
 label.top (btex $p_A$ etex,  z.pA);
 label.top (btex $z$ etex,  z.z);
-label.top (btex $q_A$ etex,  z.qB);
+label.top (btex $q_B$ etex,  z.qB);
 label.top (btex $q$ etex,  z.q);
 label.top (btex $s$ etex,  point .5 of p1);
 
