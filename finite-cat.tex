@@ -27,9 +27,14 @@ pdfauthor={\theauthors}}
 \maketitle
 
 \begin{abstract}
-We discuss algorithmic aspects of the following question:
-Does a given finite metric space admit an isometric embedding into a geodesic $\CAT(0)$ space?
-We show that nonembeddability is semidecidable, whereas embeddability is not, even if all squared distances belong to a fixed finite set of integers.
+We show that no algorithm can decide whether a given finite metric space
+admits an isometric embedding into a geodesic $\CAT(0)$ space,
+even if all distances are taken from a fixed finite set.
+
+On the other hand, we give a simple algorithm that stops precisely
+when no such embedding exists.
+It generates a sequence of linear inequalities in squared distances
+that characterizes finite subsets of geodesic $\CAT(0)$ spaces.
 \end{abstract}
 
 \section{Introduction}
@@ -40,44 +45,41 @@ The next question is inspired by a remark of Michael Gromov \cite[§~15(b)]{grom
 Is there an algorithm that decides whether a given finite metric space admits an isometric embedding into a geodesic $\CAT(0)$ space?
 \end{thm}
 
-Since we cannot feed a real number to an algorithm, this question is not well posed.
-The following theorem gives a negative answer to a more restrictive question, which makes perfect sense.
+Since we cannot feed a real number to an algorithm, this question is not well posed, but the following theorem gives a negative answer to a more restrictive question, which makes perfect sense.
 
 \begin{thm}{Undecidability theorem}\label{thm:undecidability}
-For some fixed finite set $D$ of rational numbers, there is no algorithm that decides whether a given finite metric space with all squared distances in $D$
+For some fixed finite set $D$ of rationals, there is no algorithm that decides whether a given finite metric space with all squared distances in $D$
 admits an isometric embedding into a geodesic $\CAT(0)$ space.
 
 In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$
 \end{thm}
 
-Our second result is the semidecidability theorem \ref{thm:semidecidability}.
-Its formal statement requires some preparation, but let us describe its main features.
+Our second result --- the semidecidability theorem~\ref{thm:semidecidability} --- answers a question raised by Alexandr Andoni, Assaf Naor, and Ofer Neiman \cite[§~5.2]{ANN}.
+It produces a sequence of linear inequalities in squared distances
+that characterizes finite subsets of geodesic $\CAT(0)$ spaces.
+Note that the undecidability theorem leaves no hope for such a characterization in closed form; see also remarks on few-point sets in the last section.
 
-This theorem describes a sequence of inequalities characterizing finite subsets of geodesic $\CAT(0)$ spaces.
-The inequalities are linear in squared distances and have rational coefficients.
-An observation of Alexandr Andoni, Assaf Naor, and Ofer Neiman \cite{ANN} extends this characterization to arbitrary metric spaces and allows for a prescribed distortion (see Corollary~\ref{thm:bilip}).
+An observation of in \cite[§ 1.4.2]{ANN} extends our characterization to arbitrary metric spaces and allows for a prescribed distortion; see Corollary~\ref{thm:bilip}.
 
-The sequence is generated algorithmically from the midpoint inequality.
+Let us describe its main features of the semidecidability theorem.
+The sequence of inequalities is generated algorithmically from the midpoint inequality.
 For finite metric spaces with rational squared distances, we can check the inequalities one at a time and stop as soon as one of them fails.
 Thus nonembeddability is semidecidable, whereas embeddability is not.
-
-Note that for $n$-point metric spaces with squared distances in $D$, a finite initial segment of our sequence of inequalities suffices,
+It worth noting that that for $n$-point metric spaces with squared distances in $D$, a finite initial segment of our sequence of inequalities suffices,
 and by \ref {thm:undecidability} the length of the shortest such segment has no computable upper bound in terms of~$n$.
 
-\medskip
 
+\paragraph{Outline.}
 Section \ref{sec:Midpoint comparison} introduces the formal inequalities needed to state the semidecidability theorem, and in Section \ref{sec:Semidecidability} we prove this theorem.
 
 \medskip
 
 The proof of the undecidability theorem can be read independently.
-Let us describe its plan.
 
-We choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem; it exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
+First we choose a finite presentation $G=\langle\, S\mid R\,\rangle$ with unsolvable word problem; it exists by the Novikov--Boone theorem \cite{novikov1955,boone1958}.
 We assume that $S=S^{-1}$.
 The elements of $S$ will be called \emph{letters}.
 A \emph{word} is a finite string of letters.
-
 Given a word $w$, we will effectively construct a finite list $\mathfrak{M}_w$ of finite metric spaces with squared distances in the set $D$ above such that
 \begin{itemize}
 \item\label{intro:CAT} If $w=1$ in $G$, then no member of $\mathfrak{M}_w$ embeds isometrically into a geodesic $\CAT(0)$ space.
