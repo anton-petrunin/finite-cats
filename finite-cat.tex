@@ -249,7 +249,7 @@ Applying \ref{eq:cat-inq} twice, we get
 Hence the midpoint operation extends continuously
 to the completion $\bar F_\infty$.
 Now $\bar F_\infty$ is complete and has midpoints.
-By Menger's lemma, $\bar F_\infty$ is geodesic.
+By Menger's lemma \cite[2.13]{AKP}, $\bar F_\infty$ is geodesic.
 
 Finally, \ref{eq:cat-inq} passes to the limit,
 so $\bar F_\infty$ is $\CAT(0)$.
@@ -271,11 +271,13 @@ Given a group $G$ with a finite set of generators $S$, there is a connected grap
 \item\label{lem:small-cone:6} Any cycle in $\Sigma$ has at least 6 edges.
 \item\label{lem:small-cone:rhombus} For any nontrivial element $g\in G$ and any vertex $p$, every path from $p$ to $g\cdot p$ has at least 3 edges.
 \item\label{lem:small-cone:fund-dom} Every vertex of $\Sigma$ can be written as $g\cdot p_i$ for some $g\in G$ and some $i$.
-\item\label{lem:small-cone:path} For each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices $p_j$ and $p_k$ of the given set.
+\item\label{lem:small-cone:path} For each $p_i$ and each $s\in S$, the vertex $s\cdot p_i$ is adjacent to two distinct vertices $p_j$ and $p_k$.
 \end{enumerate}
 \end{thm}
 
 \paragraph{Proof.}
+We need a finite connected $d$-regular bipartite graph $\Gamma$ without quadrangles, where $d$ is even and sufficiently large.
+
 Let $\Gamma$ be the incidence graph of the projective plane over a field of odd prime order larger than $10\cdot|S|$.
 This graph is bipartite and has no quadrangles since two points determine a unique line.
 Each vertex has large even degree (larger than $10\cdot|S|$).
@@ -332,7 +334,7 @@ Thus $\Sigma$ is $\CAT(1)$ and its Euclidean cone $\spc{F}=\Cone\Sigma$ is $\CAT
 
 The action of $G$ extends to $\spc{F}$ by isometries.
 We identify each vertex with the corresponding unit vector.
-Part (b) follows from \ref{lem:small-cone}(b).
+Part \ref{prop:small-cone:opposite} follows from \ref{lem:small-cone}\ref{lem:small-cone:rhombus}.
 Note that the squared distance in $\spc{F}$ between any two vertices belongs to $\{0,1,3,4\}$.
 
 The path from $p_j$ to $p_k$ via $s\cdot p_i$ in \ref{lem:small-cone}\ref{lem:small-cone:path} is a shortest path of length $\tfrac{2\cdot\pi}3$ in~$\Sigma$.
@@ -341,20 +343,20 @@ This proves \ref{prop:small-cone:H}.
 \qeds
 
 The point of the construction is that the diagonals of this rhombus have the same midpoint.
-Thus
-\[\tfrac12\cdot(s\cdot p_i)=\langle p_jp_k\rangle.\]
+Thus $\tfrac12\cdot(s\cdot p_i)=\langle p_jp_k\rangle$;
+recall that $\langle p_jp_k\rangle$ denotes a midpoint of $p_j$ and $p_k$.
 In particular, if $H$ is the convex hull of $\{p_1,\dots,p_n\}$, then
 $\tfrac12\cdot(s\cdot H)\subset H$ for every $s\in S$.
 For the symmetric generating set used in the construction, $H$ contains a nontrivial initial segment of every ray from $o$.
 Indeed, by iteration and \ref{lem:small-cone}\ref{lem:small-cone:fund-dom}, $H$ meets every vertex ray away from $o$.
-This feature is shared by the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}.
+This reminds the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}, altho in our case $H$ is compact.
 
 \section{Diagrams}\label{sec:Diagrams}
 
 Fix a finite presentation $G=\langle\, S\mid R\,\rangle$ of a group with unsolvable word problem.
 We take the alphabet $S$ to be symmetric and include both relators $ss^{-1}$ and $s^{-1}s$ in $R$ for every $s\in S$.
 
-A \emph{diagram} consists of a finite list of labels $p,q,x,\ldots$ and conditions of the following three types
+A \emph{diagram} consists of a finite list of labels $p,q,x,\ldots$ and conditions of the following three types:
 \[
 p\xrightarrow{s}q,
 \qquad
@@ -376,7 +378,7 @@ p_i\xrightarrow{s}q_{s,i},
 \langle p_jp_k\rangle=\langle o q_{s,i}\rangle,
 \]
 where $j$ and $k$ are as in \ref{prop:small-cone}\ref{prop:small-cone:H}.
-For each relation in $R$, add a closed path spelling this relation at each $p_i$.
+For each relator in $R$, add a closed path spelling this relator at each $p_i$.
 Finally, add a path spelling the given word $w$ starting at $p_1$ and require its ends to be opposite.
 Here we read words from right to left.
 Use fresh labels for all intermediate points and for the endpoint of the word path if $w$ is nonempty.
@@ -411,7 +413,7 @@ Here we use rigidity of flat rectangles.
 
 \section{Metric encoding}\label{sec:Metric encoding}
 
-We will use a finite list of labels and prescribe distances between some pairs of labels.
+We will use a finite list of labels, including $o$, and prescribe distances between some pairs of labels.
 Different labels may represent the same point.
 
 First, replace each condition $\langle pq\rangle=\langle ox\rangle$ by
@@ -421,7 +423,7 @@ First, replace each condition $\langle pq\rangle=\langle ox\rangle$ by
 For each condition $\langle pq\rangle=o$, prescribe $|p-q|=2$.
 
 \paragraph{Points and distances.}
-By prescribing a rectangle $ABCD$ of size $a\times b$ we mean prescribing all six distances between its vertices so that they agree with those in a Euclidean rectangle with sides $AB$ and $BC$ of lengths $a$ and $b$ respectively.
+By prescribing a rectangle $XYVW$ of size $a\times b$ we mean prescribing all six distances between its vertices so that they agree with those in a Euclidean rectangle with sides $XY$ and $YV$ of lengths $a$ and $b$ respectively.
 Set
 \[a=\sqrt3.\]
 The choice of this constant will be explained later.
@@ -429,10 +431,10 @@ The choice of this constant will be explained later.
 Introduce two labels $A$ and $B$ and prescribe
 \[|o-A|=|o-B|=a,\qquad |A-B|=2\cdot a.\]
 
-For each unit label $p$ in the diagram, introduce two labels $p_A$ and $p_B$ and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
+For each label $p$ in the diagram, introduce two labels $p_A$ and $p_B$ and prescribe a rectangle $ABp_Bp_A$ of size $2\cdot a\times1$.
 
 Think of $p$ as the midpoint of $p_A$ and $p_B$.
-In particular, $p$ itself does not appear on our list of labels.
+Note that $p$ itself does not appear on our list of labels.
 
 To encode a distance $|p-q|=d$, prescribe a rectangle $p_Ap_Bq_Bq_A$ of size $2\cdot a\times d$.
 
@@ -466,7 +468,7 @@ This completes the description of the metric encoding.
 \vskip-0mm
 \includegraphics{mppics/pic-10}
 \vskip-0mm
-\caption{Two whole rectangles and two half-rectangles.}
+\caption{Two whole rectangles and two half-rectangles.}\label{fig:2+2/2}
 \end{figure}
 
 \section{Rigidity}
@@ -525,8 +527,8 @@ Let $\spc F=\Cone\Sigma$ be the cone constructed in the proof of \ref{prop:small
 There is a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ containing $\spc F$ as a subcone with the same tip $o$ and having the following property.
 
 Suppose a diagram admits a standard drawing in $\spc F$.
-Then for any such drawing, the metric encoding of the diagram admits a realization in $\spc Z$ such that $p=\langle p_Ap_B\rangle$ for each label $p$
-and all squared distances between labeled points belong to $D=\{0,1,3,4,12,13,15,16\}$.
+Then for any such drawing, the metric encoding of the diagram admits a realization in $\spc Z$ such that $p=\langle p_Ap_B\rangle$ for each label $p$ of the diagram,
+and all squared distances between labels of the encoding belong to $D=\{0,1,3,4,12,13,15,16\}$.
 \end{thm}
 
 \paragraph{Proof.}
@@ -617,7 +619,7 @@ Let $\tilde\Delta$ be the universal covering tree of $\Delta$.
 Pulling back this covering along $\spc L\to\Delta$ gives a covering $\tilde{\spc L}\to\spc L$.
 In other words, we repeat the same gluing construction over $\tilde\Delta$.
 
-By Reshetnyak's gluing theorem, the part of $\tilde{\spc L}$ over any finite subtree of $\tilde\Delta$ is $\CAT(1)$.
+By Reshetnyak's gluing theorem \cite[9.39]{AKP}, the part of $\tilde{\spc L}$ over any finite subtree of $\tilde\Delta$ is $\CAT(1)$.
 Since every bounded subset of $\tilde{\spc L}$
 projects into a finite subtree of $\tilde\Delta$, the same holds for the whole $\tilde{\spc L}$.
 
@@ -649,7 +651,7 @@ and each block embeds isometrically into $\spc Z$.
 We are ready to prove the following theorem.
 
 \begin{thm}{Theorem}\label{thm:undecidability+}
-Let $G=\langle\, S\mid R\,\rangle$ be a finite presentation of a group with unsolvable word problem, with inverse letters as above.
+Let $G=\langle\, S\mid R\,\rangle$ be a finite presentation of a group with unsolvable word problem, with $S=S^{-1}$.
 Then there exist a 3-dimensional Euclidean $\CAT(0)$ cone $\spc Z$ and an algorithm that, given a word $w$ in $S$, produces a finite list $\mathfrak{M}_w$ of finite metric spaces such that the following hold.
 \begin{enumerate}
 \item All squared distances in spaces of $\mathfrak{M}_w$ belong to $\{0,$ $1,$ $3,$ $4,$ $12,$ $13,$ $15,$ $16\}$.
@@ -691,27 +693,27 @@ Namely we have the following theorem.
 Together, the two semidecidability theorems answer both parts of the question in \cite[10.21]{AKP} for $\kappa=0$.
 
 \begin{thm}{Semidecidability theorem}\label{thm:semidecidability-cbb}
-A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from \ref{eq:cbb-inq}.
+A table is $\CBB(0)$ if and only if it satisfies all midpoint-free formal inequalities obtained from the basic inequalities
+\[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w] \le 4\cdot[\langle vw\rangle,x].
+\eqlbl{eq:cbb-inq}\]
+
 \end{thm}
 
 We say that an $F_1$-table $T$ is $\CBB(0)$ if one can label some points of a geodesic $\CBB(0)$ space by elements of $F_1$ so that $T(v,w)=|v-w|^2$ for any $v,w\in F_1$.
 
 \paragraph{Changes in the proof of \ref{thm:semidecidability}.}
-One has to redefine the basic inequalities as
-\[0\le 2\cdot[x,v]+2\cdot[x,w]-[v,w] \le 4\cdot[\langle vw\rangle,x].
-\eqlbl{eq:cbb-inq}\]
-They encode
+Note that the basic inequalities \ref{eq:cbb-inq} encode the following two inequalities
 \[0\le 2\cdot|x-v|^2+2\cdot|x-w|^2-|v-w|^2
-\le 4\cdot|\langle vw\rangle-x|^2.
+\le 4\cdot|\langle vw\rangle-x|^2
 \eqlbl{eq:cbb-inq-old}\]
+that are valid in $\CBB(0)$ spaces.
 
-Taking $x=v$, $x=w$ and $x=\langle vw\rangle$,
-we get
-\[0\le[v,w]\quad\text{and}\quad [\langle vw\rangle,v]=[\langle vw\rangle,w]=\tfrac 14\cdot [v,w];\eqlbl{eq:twocbb}\]
+Taking $x=v$, $x=w$, and $x=\langle vw\rangle$, we get
+\[0\le[v,w]\quad\text{and}\quad [\langle vw\rangle,v]=[\langle vw\rangle,w]=\tfrac 14\cdot [v,w]. \eqlbl{eq:twocbb}\]
 In particular, we can define $|v-w|\df\sqrt{[v,w]}$ and use \ref{eq:cbb-inq-old} later on.
 
 Furthermore, by \ref{eq:cbb-inq} and \ref{eq:twocbb} we have $[\langle vw\rangle,x]\le 2\cdot [v,x]+\tfrac12\cdot [v,w]$.
-Applying induction we have
+By induction we have
 \[[v,w]\le M\cdot 10^{\deg v+\deg w}\]
 for any assignment.
 This inequality must be used to define $K_0$ (instead of $[v,w]\le M$ in the $\CAT(0)$ case).
@@ -719,22 +721,22 @@ This inequality must be used to define $K_0$ (instead of $[v,w]\le M$ in the $\C
 For dyadic $t\in[0,1]$, define $\gamma(t)$ as before.
 Repeatedly applying \ref{eq:cbb-inq-old}, we get
 \[(1-t)\cdot|x-v|^2+t\cdot|x-w|^2-t\cdot(1-t)\cdot |v-w|^2\le |x-\gamma(t)|^2.\]
-Applying this inequality for $x=v$, $x=w$, and $x=\gamma(t)$ we get
+Applying this inequality for $x=v$, $x=w$, and $x=\gamma(t)$, we get
 \[|v-\gamma(t)|=t\cdot|v-w|\quad\text{and}\quad |w-\gamma(t)|=(1-t)\cdot|v-w|.\]
-Therefore, by \ref{eq:cbb-inq},
+Therefore, by \ref{eq:cbb-inq-old},
 \[|x-\gamma(t)|^2\le 2\cdot |x-v|^2+2\cdot t^2\cdot|v-w|^2.\]
 These inequalities imply
 \[t\cdot|x-w|^2
 \le
-(1+t)\cdot |x-v|^2+t\cdot(1+t)|v-w|^2,\]
-for any dyadic $t\in [0,1]$, and the triangle inequality
-$|x-w|\le |x-v|+|v-w|$ follows.
+(1+t)\cdot |x-v|^2+t\cdot(1+t)\cdot|v-w|^2,\]
+for any dyadic $t\in [0,1]$.
+Thus $|x-v|\le |v-w|$ implies $|x-w|\le |x-v|+|v-w|$, and the triangle inequality follows.
 
 Finally, instead of completion $\bar F_\infty$ we have to pass to its ultracompletion $F_\infty^\omega$.
 We obtain a geodesic space with a choice of midpoint $\langle vw\rangle$ for each pair of points $v,w \in F_\infty^\omega$
 such that \ref{eq:cbb-inq-old} holds for any point $x\in F_\infty^\omega$.
 
-This is sufficient to conclude that $F_\infty^\omega$ is $\CBB(0)$, but we did not find this statement in the literature and decide to leave it as an exercise.
+This is sufficient to conclude that $F_\infty^\omega$ is $\CBB(0)$; we did not find this statement in the literature and decided to leave it as an exercise.
 Hint: By successive bisection, choose a geodesic satisfying point-on-side comparison for each pair of points.
 Suppose $z$ lies between $x$ and $y$ and $w$ is an interior point of the chosen geodesic $[xz]$.
 Show that the chosen  geodesic $[wy]$ contains $z$.
@@ -767,22 +769,21 @@ What about the undecidability theorem for $\CBB(0)$ spaces?
 \end{thm}
 
 
+
 \paragraph{Few-point sets.}
-The characterization of 4-point subsets in $\CAT(0)$ and
-$\CBB(0)$ spaces goes back to Abraham Wald \cite{wald1935};
-see also \cite[4.2]{LPZ}.
+For 4-point subsets of $\CAT(0)$ and $\CBB(0)$, the characterization goes back to Abraham Wald \cite{wald1935}; see also \cite[4.2]{LPZ}.
 
 For 5-point sets, such characterizations were given by
 Tetsu Toyoda \cite{toyoda2020,lebedeva-petrunin2021}
 and the authors \cite{lebedeva-petrunin-2024}, respectively.
 
-Namely, a 5-point metric space admits an isometric embedding into a geodesic $\CAT(0)$ space if and only if each of its 4-point subsets does.
+Namely, a 5-point metric space admits an isometric embedding into a geodesic $\CAT(0)$ space if and only if each of its 4-point subsets does \cite{toyoda2020,lebedeva-petrunin2021}.
 By an example of the first author, the analogous statement for 6-point spaces is false \cite[§ 7]{AKP2011}.
 Tetsu Toyoda \cite{toyoda2026} showed that the 6-point example satisfies all the inequalities in \cite[§~5.1]{ANN}.
 
 In the $\CBB(0)$ case the picture is similar.
-For 5-point sets, it is sufficient to check the Lang--Schroeder--Sturm inequalities,
-and for 6-point sets it is not sufficient.
+For 5-point sets, it is sufficient to check the Lang--Schroeder--Sturm inequalities \cite{lebedeva-petrunin-2024},
+but for 6-point sets this is not sufficient.
 An example was constructed by Sergei Ivanov \cite[§ 7]{AKP2011}.
 
 For 6-point sets, we have conjectural characterizations
@@ -791,17 +792,20 @@ In the $\CAT(0)$ case, we expect that the octahedron comparison
 is necessary and sufficient.
 The necessity was proved by Jihun Kim \cite{kim2026}.
 
-We suspect that the set of $\CAT(0)$ and $\CBB(0)$ tables is not semialgebraic even for seven labels.
+
+We suspect that the sets of $\CAT(0)$ and $\CBB(0)$ tables are not semialgebraic even for seven labels.
 
 \paragraph{Compact ambient space.}
 As Ariel Goodwin showed \cite{goodwin2026,lytchak2026},
 a geodesic $\CAT(0)$ space might have finite sets with noncompact closed convex hull.
 Combining this example with our results naturally leads to the following.
 
-
 \begin{thm}{Conjecture}
 Any finite subset of a geodesic $\CAT(0)$ space admits an isometric embedding into a compact geodesic $\CAT(0)$ space.
 \end{thm}
+
+In the notation of the proof of \ref{thm:semidecidability}, the conjecture says that for every $\CAT(0)$ table there is an assignment in $K_\infty$ for which $\bar F_\infty$ is compact.
+Also note that the construction in the undecidability theorem provides a finite subset of a geodesic $\CAT(0)$ space with a distinguished point $o$ such that under any isometric embedding into a geodesic $\CAT(0)$ space, the tangent cone at the image of $o$ is not locally compact.
 
 
 \paragraph{Acknowledgments.}
