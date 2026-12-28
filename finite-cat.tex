@@ -51,7 +51,7 @@ Since we cannot feed a real number to an algorithm, this question is not well po
 For some fixed finite set $D$ of rationals, there is no algorithm that decides whether a given finite metric space with all squared distances in $D$
 admits an isometric embedding into a geodesic $\CAT(0)$ space.
 
-In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$
+In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$.
 \end{thm}
 
 Our second result --- the semidecidability theorem~\ref{thm:semidecidability} --- answers a question raised by Alexandr Andoni, Assaf Naor, and Ofer Neiman \cite[§~5.2]{ANN}.
@@ -59,13 +59,12 @@ It produces a sequence of linear inequalities in squared distances
 that characterizes finite subsets of geodesic $\CAT(0)$ spaces.
 Note that the undecidability theorem leaves no hope for such a characterization in closed form; see also remarks on few-point sets in the last section.
 
-An observation of in \cite[§ 1.4.2]{ANN} extends our characterization to arbitrary metric spaces and allows for a prescribed distortion; see Corollary~\ref{thm:bilip}.
+An observation in \cite[§ 1.4.1]{ANN} extends our characterization to arbitrary metric spaces and allows for a prescribed distortion; see Corollary~\ref{thm:bilip}.
 
-Let us describe its main features of the semidecidability theorem.
 The sequence of inequalities is generated algorithmically from the midpoint inequality.
 For finite metric spaces with rational squared distances, we can check the inequalities one at a time and stop as soon as one of them fails.
 Thus nonembeddability is semidecidable, whereas embeddability is not.
-It worth noting that that for $n$-point metric spaces with squared distances in $D$, a finite initial segment of our sequence of inequalities suffices,
+Note that for $n$-point metric spaces with squared distances in $D$, a finite initial segment of our sequence of inequalities suffices,
 and by \ref {thm:undecidability} the length of the shortest such segment has no computable upper bound in terms of~$n$.
 
 
@@ -173,7 +172,7 @@ In particular, we do not assume the triangle inequality for the corresponding di
 
 Each formal inequality can be written in a \emph{reduced form} $A\le B$,
 with positive coefficients and no symbol $[v,w]$ on both sides.
-The following corollary is almost immediate from \cite[Proposition 3 and Remark 4]{ANN} and the theorem above.
+The following corollary is almost immediate from \cite[§ 1.4.1, Proposition 3 and Remark 4]{ANN} and the theorem above.
 
 \begin{thm}{Corollary}\label{thm:bilip}
 Let $L\ge 1$.
@@ -461,6 +460,14 @@ o&\mapsto&A&\mapsto&C_s&\mapsto&B&\mapsto&o.
 The second row describes what happens to $o$ under the same shifts.
 
 This completes the description of the metric encoding.
+
+\begin{figure}[t!]
+\centering
+\vskip-0mm
+\includegraphics{mppics/pic-10}
+\vskip-0mm
+\caption{Two whole rectangles and two half-rectangles.}
+\end{figure}
 
 \section{Rigidity}
 
