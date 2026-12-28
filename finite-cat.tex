@@ -44,7 +44,7 @@ We obtain an analogous characterization for geodesic $\CBB(0)$ spaces.
 
 \section{Introduction}
 
-We will consider the following two questions; both inspired by a remark of Michael Gromov
+We will consider the following two questions, both inspired by a remark of Michael Gromov
 \cite[§~15(b)]{gromov2001}.
 The second question was also raised by Alexandr Andoni, Assaf Naor, and Ofer Neiman at the beginning of \cite[§5]{ANN}.
 
@@ -67,8 +67,8 @@ In fact, one can take $D=\{0,1,3,4,12,13,15,16\}$.
 \end{thm}
 
 Our second result --- the semidecidability theorem~\ref{thm:semidecidability} 
---- gives an answer to question \ref{q:b}.
-It characterizes finite subsets of geodesic CAT(0) spaces by a sequence of linear inequalities in squared distances.
+--- gives an affirmative answer to question \ref{q:b}.
+It characterizes finite subsets of geodesic $CAT(0)$ spaces by a sequence of linear inequalities in squared distances.
 The sequence of inequalities is generated algorithmically from the midpoint inequality.
 Note that the undecidability theorem leaves no hope for such a characterization
 in closed form. See also the remarks on few-point sets in the last section.
@@ -358,11 +358,12 @@ This proves \ref{prop:small-cone:H}.
 The point of the construction is that the diagonals of this rhombus have the same midpoint.
 Thus $\tfrac12\cdot(s\cdot p_i)=\langle p_jp_k\rangle$;
 recall that $\langle p_jp_k\rangle$ denotes a midpoint of $p_j$ and $p_k$.
+
 In particular, if $H$ is the convex hull of $\{p_1,\dots,p_n\}$, then
 $\tfrac12\cdot(s\cdot H)\subset H$ for every $s\in S$.
 For the symmetric generating set used in the construction, $H$ contains a nontrivial initial segment of every ray from $o$.
 Indeed, by iteration and \ref{lem:small-cone}\ref{lem:small-cone:fund-dom}, $H$ meets every vertex ray away from $o$.
-This reminds the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026}, altho in our case $H$ is compact.
+This is reminiscent of the example of a noncompact closed convex hull due to Ariel Goodwin \cite{goodwin2026,lytchak2026} (altho in our case $H$ turns out to be compact).
 
 \section{Diagrams}\label{sec:Diagrams}
 
@@ -784,14 +785,14 @@ What about the undecidability theorem for $\CBB(0)$ spaces?
 
 
 \paragraph{Few-point sets.}
-For 4-point subsets of $\CAT(0)$ and $\CBB(0)$, the characterization goes back to Abraham Wald \cite{wald1935}; see also \cite[4.2]{LPZ}.
+For 4-point subsets of $\CAT(0)$ and $\CBB(0)$ spaces, the characterization goes back to Abraham Wald \cite{wald1935}; see also \cite[4.2]{LPZ}.
 
 For 5-point sets, such characterizations were given by
 Tetsu Toyoda \cite{toyoda2020,lebedeva-petrunin2021}
 and the authors \cite{lebedeva-petrunin-2024}, respectively.
 
 Namely, a 5-point metric space admits an isometric embedding into a geodesic $\CAT(0)$ space if and only if each of its 4-point subsets does \cite{toyoda2020,lebedeva-petrunin2021}.
-By an example of the first author, the analogous statement for 6-point spaces is false \cite[§ 7]{AKP2011}.
+By an example of the first author, the analogous statement for 6-point spaces is false (see the arXiv version of \cite[§~7]{AKP2011}).
 Tetsu Toyoda \cite{toyoda2026} showed that the 6-point example satisfies all the inequalities in \cite[§~5.1]{ANN}.
 
 In the $\CBB(0)$ case the picture is similar.
@@ -818,7 +819,7 @@ Any finite subset of a geodesic $\CAT(0)$ space admits an isometric embedding in
 \end{thm}
 
 In the notation of the proof of \ref{thm:semidecidability}, the conjecture says that for every $\CAT(0)$ table there is an assignment in $K_\infty$ for which $\bar F_\infty$ is compact.
-Also note that the construction in the undecidability theorem provides a finite subset of a geodesic $\CAT(0)$ space with a distinguished point $o$ such that under any isometric embedding into a geodesic $\CAT(0)$ space, the tangent cone at the image of $o$ is not locally compact.
+From the construction in the undecidability theorem one can extract a finite subset of a geodesic $\CAT(0)$ space with a distinguished point $o$ such that under any isometric embedding into a geodesic $\CAT(0)$ space, the tangent cone at the image of $o$ is not locally compact.
 
 
 \paragraph{Acknowledgments.}
