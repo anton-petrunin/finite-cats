@@ -1,0 +1,5 @@
+acts.sty
+finite-cat.tex
+library.bib
+mppics/pic-10.mps
+paper-en.sty
